@@ -1,20 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GlobalX Ultra Enterprise - المنصة العالمية الرائدة للتجارة الإلكترونية</title>
+    <title>GlobalX Omniverse - المنصة الخارقة العابرة للحدود وعملاق التجارة الذكية</title>
     <style>
         :root {
-            --bg-main: #030712;
-            --bg-card: #0f172a;
-            --bg-glass: rgba(15, 23, 42, 0.75);
+            --bg-main: #02040a;
+            --bg-card: #090e1a;
+            --bg-glass: rgba(9, 14, 26, 0.85);
             --primary: #3b82f6;
             --primary-hover: #2563eb;
             --accent: #10b981;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+            --neon-glow: #06b6d4;
+            --text-main: #f1f5f9;
+            --text-muted: #64748b;
             --border: #1e293b;
             --danger: #ef4444;
             --warning: #f59e0b;
@@ -22,6 +22,7 @@
             --ebay-color: #3b82f6;
             --alibaba-color: #f97316;
             --aliexpress-color: #f43f5e;
+            --temu-color: #ec4899;
         }
         * {
             box-sizing: border-box;
@@ -33,22 +34,30 @@
             background-color: var(--bg-main);
             color: var(--text-main);
             line-height: 1.7;
-            padding-bottom: 4rem;
+            padding-bottom: 5rem;
+            overflow-x: hidden;
         }
-        /* Top Utility Bar */
+        /* Quantum Glow Effects */
+        .quantum-glow {
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.25);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+        }
         .utility-bar {
-            background: #020617;
+            background: linear-gradient(90deg, #020617, #0f172a, #020617);
             border-bottom: 1px solid var(--border);
             font-size: 0.8rem;
-            color: var(--text-muted);
-            padding: 0.4rem 2rem;
+            color: #38bdf8;
+            padding: 0.5rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            letter-spacing: 0.5px;
         }
         header {
             background: var(--bg-glass);
-            backdrop-filter: blur(12px);
+            backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--border);
             padding: 1rem 2rem;
             display: flex;
@@ -57,23 +66,24 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
             gap: 1.5rem;
             flex-wrap: wrap;
         }
         .logo {
-            font-size: 1.8rem;
+            font-size: 1.9rem;
             font-weight: 900;
-            background: linear-gradient(135deg, #60a5fa, #ec4899);
+            background: linear-gradient(135deg, #60a5fa, #38bdf8, #a855f7);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             cursor: pointer;
             letter-spacing: -0.5px;
+            filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.4));
         }
         .header-controls {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 0.8rem;
             flex-wrap: wrap;
         }
         .currency-select {
@@ -85,10 +95,12 @@
             cursor: pointer;
             font-weight: 600;
             outline: none;
+            transition: all 0.3s;
         }
+        .currency-select:hover { border-color: var(--primary); }
         .search-container {
             flex-grow: 1;
-            max-width: 550px;
+            max-width: 450px;
             position: relative;
         }
         .search-container input {
@@ -104,7 +116,7 @@
         }
         .search-container input:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25);
         }
         .search-icon {
             position: absolute;
@@ -115,13 +127,14 @@
         }
         .nav-actions {
             display: flex;
-            gap: 0.75rem;
+            gap: 0.6rem;
+            flex-wrap: wrap;
         }
         .icon-btn {
             background: var(--bg-card);
             border: 1px solid var(--border);
             color: var(--text-main);
-            padding: 0.5rem 1.25rem;
+            padding: 0.5rem 1.1rem;
             border-radius: 2rem;
             cursor: pointer;
             font-weight: 600;
@@ -129,15 +142,15 @@
             align-items: center;
             gap: 0.5rem;
             transition: all 0.2s;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
         .icon-btn:hover {
-            background: var(--border);
+            background: rgba(59, 130, 246, 0.15);
             border-color: var(--primary);
+            color: #60a5fa;
         }
-        /* Layout */
         .main-container {
-            max-width: 1450px;
+            max-width: 1500px;
             margin: 2rem auto;
             padding: 0 1.5rem;
             display: grid;
@@ -145,18 +158,15 @@
             gap: 2rem;
         }
         @media (max-width: 992px) {
-            .main-container {
-                grid-template-columns: 1fr;
-            }
+            .main-container { grid-template-columns: 1fr; }
         }
-        /* Sidebar */
         .filters-sidebar {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 1rem;
             padding: 1.5rem;
             height: fit-content;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 25px rgba(0,0,0,0.3);
         }
         .filter-group {
             margin-bottom: 1.8rem;
@@ -164,7 +174,7 @@
         .filter-group h3 {
             font-size: 1.05rem;
             margin-bottom: 0.9rem;
-            color: #60a5fa;
+            color: #38bdf8;
             border-bottom: 1px solid var(--border);
             padding-bottom: 0.4rem;
         }
@@ -178,13 +188,11 @@
             font-size: 0.9rem;
             transition: color 0.2s;
         }
-        .filter-group label:hover {
-            color: var(--text-main);
-        }
-        /* Products Grid */
+        .filter-group label:hover { color: var(--text-main); }
+        
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 1.5rem;
         }
         .product-card {
@@ -199,13 +207,13 @@
             cursor: pointer;
         }
         .product-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 15px 30px -10px rgba(59, 130, 246, 0.3);
-            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -10px rgba(59, 130, 246, 0.4);
+            border-color: rgba(59, 130, 246, 0.6);
         }
         .product-img {
-            height: 190px;
-            background: linear-gradient(135deg, #090d16, #1e293b);
+            height: 200px;
+            background: linear-gradient(135deg, #050b14, #1e293b);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -256,10 +264,11 @@
             cursor: pointer;
             font-weight: 700;
             font-size: 0.85rem;
-            transition: background 0.2s;
+            transition: all 0.2s;
         }
         .btn-action:hover {
             background: var(--primary-hover);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
         }
         .badge {
             position: absolute;
@@ -271,7 +280,8 @@
             font-size: 0.7rem;
             border-radius: 2rem;
             font-weight: 700;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            z-index: 2;
         }
         .platform-tag {
             position: absolute;
@@ -283,17 +293,17 @@
             font-weight: 800;
             color: #000;
             letter-spacing: 0.5px;
+            z-index: 2;
         }
         .amazon { background-color: var(--amazon-color); }
         .ebay { background-color: var(--ebay-color); color: #fff; }
         .alibaba { background-color: var(--alibaba-color); color: #fff; }
         .aliexpress { background-color: var(--aliexpress-color); color: #fff; }
+        .temu { background-color: var(--temu-color); color: #fff; }
 
-        /* Views */
         .view-section { display: none; }
         .view-section.active { display: block; }
 
-        /* Details View */
         .details-container {
             background: var(--bg-card);
             border: 1px solid var(--border);
@@ -302,13 +312,13 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 2.5rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
         }
         @media (max-width: 768px) {
             .details-container { grid-template-columns: 1fr; }
         }
         .details-img-box {
-            background: linear-gradient(135deg, #090d16, #1e293b);
+            background: linear-gradient(135deg, #050b14, #1e293b);
             border-radius: 0.85rem;
             height: 380px;
             display: flex;
@@ -351,8 +361,8 @@
             text-align: right;
         }
         .specs-table th {
-            background: #111827;
-            color: #60a5fa;
+            background: #0f172a;
+            color: #38bdf8;
             width: 35%;
         }
 
@@ -363,7 +373,7 @@
             border-radius: 0.75rem;
             margin: 1.2rem 0;
         }
-        .interactive-box input, .interactive-box select {
+        .interactive-box input, .interactive-box select, .interactive-box textarea {
             width: 100%;
             padding: 0.65rem;
             background: var(--bg-main);
@@ -374,12 +384,11 @@
             outline: none;
         }
 
-        /* Modal Overlays */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(3, 7, 18, 0.8);
-            backdrop-filter: blur(5px);
+            background: rgba(2, 4, 10, 0.88);
+            backdrop-filter: blur(8px);
             display: none;
             justify-content: center;
             align-items: center;
@@ -390,11 +399,11 @@
             border: 1px solid var(--border);
             border-radius: 1.2rem;
             width: 90%;
-            max-width: 600px;
+            max-width: 680px;
             padding: 2.5rem;
             max-height: 90vh;
             overflow-y: auto;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
         }
         .modal-header {
             display: flex;
@@ -458,7 +467,7 @@
             border-color: var(--primary);
             background: rgba(59, 130, 246, 0.15);
             color: #60a5fa;
-            box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
         }
 
         .btn-checkout {
@@ -472,15 +481,14 @@
             font-size: 1.1rem;
             cursor: pointer;
             transition: background 0.2s;
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
         }
         .btn-checkout:hover { background: #059669; }
 
-        /* Tracking & AI Section in Header/UI */
-        .ai-recommendation-banner {
-            background: linear-gradient(135deg, #1e1b4b, #312e81);
+        .ai-banner {
+            background: linear-gradient(135deg, #1e1b4b, #0f172a, #312e81);
             border: 1px solid #4338ca;
-            padding: 1rem 1.5rem;
+            padding: 1.2rem 1.5rem;
             border-radius: 1rem;
             margin-bottom: 2rem;
             display: flex;
@@ -488,21 +496,157 @@
             align-items: center;
             gap: 1rem;
             flex-wrap: wrap;
+            box-shadow: 0 10px 30px rgba(67, 56, 202, 0.2);
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.3);
+        }
+        .stat-card h4 {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .stat-card .value {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #38bdf8;
+        }
+        .dashboard-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .dashboard-section h3 {
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+            color: #38bdf8;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.6rem;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid var(--border);
+            padding: 0.85rem;
+            text-align: right;
+        }
+        .data-table th {
+            background: #0f172a;
+            color: #93c5fd;
+        }
+
+        /* AI Chatbot Floating Box */
+        .ai-chat-float {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 1500;
+        }
+        .ai-chat-btn {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border: none;
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5);
+            transition: transform 0.3s;
+        }
+        .ai-chat-btn:hover { transform: scale(1.1); }
+        .ai-chat-box {
+            position: absolute;
+            bottom: 75px;
+            left: 0;
+            width: 350px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            overflow: hidden;
+        }
+        .ai-chat-header {
+            background: #0f172a;
+            padding: 1rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            color: #38bdf8;
+        }
+        .ai-chat-messages {
+            height: 250px;
+            padding: 1rem;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .ai-msg {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 0.6rem 0.9rem;
+            border-radius: 0.6rem;
+            border-right: 3px solid var(--primary);
+        }
+        .ai-chat-input-area {
+            display: flex;
+            padding: 0.75rem;
+            border-top: 1px solid var(--border);
+            background: var(--bg-main);
+            gap: 0.5rem;
+        }
+        .ai-chat-input-area input {
+            flex-grow: 1;
+            padding: 0.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: white;
+            border-radius: 0.4rem;
+            outline: none;
+            font-size: 0.85rem;
         }
     </style>
 </head>
 <body>
 
     <div class="utility-bar">
-        <span>🌍 الشحن السريع متاح الآن لجميع المحافظات والدول العالمية | دعم فني على مدار الساعة 24/7</span>
-        <span>⚡ بروتوكول الأمان التام المشفر SSL 256-bit</span>
+        <span>🚀 نظام GlobalX Omniverse الفائق | تجميع سيولة وقدرات أضخم 5 منصات عالمية (Amazon, eBay, Alibaba, AliExpress, Temu)</span>
+        <span>⚡ تشفير أمني فائق الأبعاد Quantum SSL 1024-bit</span>
     </div>
 
     <header>
-        <div class="logo" onclick="switchView('home')">GlobalX Ultra</div>
+        <div class="logo" onclick="switchView('home')">GlobalX OMNIVERSE</div>
         <div class="search-container">
             <span class="search-icon">🔍</span>
-            <input type="text" id="searchInput" placeholder="ابحث عن منتج، علامة تجارية عالمية، أو رقم موديل..." oninput="filterProducts()">
+            <input type="text" id="searchInput" placeholder="ابحث في الكتالوج الكوني الموحد لجميع المنصات..." oninput="filterProducts()">
         </div>
         <div class="header-controls">
             <select id="currencySelector" class="currency-select" onchange="changeCurrency()">
@@ -512,56 +656,141 @@
                 <option value="SAR">ريال سعودي (SAR)</option>
             </select>
             <div class="nav-actions">
-                <button class="icon-btn" onclick="openTrackingModal()">📦 تتبع الشحنة</button>
+                <button class="icon-btn" onclick="switchView('sellerHub')">🛠️ غرفة تحكم التاجر الخارقة</button>
+                <button class="icon-btn" onclick="openTrackingModal()">🛰️ خريطة التتبع الفضائي</button>
                 <button class="icon-btn" onclick="openCartModal()">
-                    🛒 السلة <span id="cartCount" style="background:var(--primary); color:#fff; padding:0.1rem 0.5rem; border-radius:50%; font-size:0.75rem;">0</span>
+                    🛒 السلة الكونّية <span id="cartCount" style="background:var(--primary); color:#fff; padding:0.1rem 0.5rem; border-radius:50%; font-size:0.75rem;">0</span>
                 </button>
             </div>
         </div>
     </header>
 
+    <!-- Home View -->
     <div id="homeView" class="view-section active">
         <div class="main-container">
             <aside class="filters-sidebar">
                 <div class="filter-group">
-                    <h3>المنصات العالمية</h3>
-                    <label><input type="radio" name="platform" value="all" checked onchange="filterProducts()"> كافة المنصات المتكاملة</label>
-                    <label><input type="radio" name="platform" value="amazon" onchange="filterProducts()"> Amazon Prime (توصيل سريع)</label>
-                    <label><input type="radio" name="platform" value="ebay" onchange="filterProducts()"> eBay (مزادات حية وعروض)</label>
-                    <label><input type="radio" name="platform" value="alibaba" onchange="filterProducts()"> Alibaba (تجارة الجملة المصنعية)</label>
+                    <h3>المنصات العملاقة المدمجة</h3>
+                    <label><input type="radio" name="platform" value="all" checked onchange="filterProducts()"> كافة المنصات مجتمعة</label>
+                    <label><input type="radio" name="platform" value="amazon" onchange="filterProducts()"> Amazon Prime (شحن فائق)</label>
+                    <label><input type="radio" name="platform" value="ebay" onchange="filterProducts()"> eBay (مزادات حية عالمية)</label>
+                    <label><input type="radio" name="platform" value="alibaba" onchange="filterProducts()"> Alibaba (جملة المصانع OEM)</label>
                     <label><input type="radio" name="platform" value="aliexpress" onchange="filterProducts()"> AliExpress (تجزئة اقتصادية)</label>
+                    <label><input type="radio" name="platform" value="temu" onchange="filterProducts()"> Temu (عروض مباشرة وسوبر)</label>
                 </div>
                 <div class="filter-group">
                     <h3>التصنيفات الرئيسية</h3>
                     <label><input type="radio" name="category" value="all" checked onchange="filterProducts()"> كافة التصنيفات</label>
-                    <label><input type="radio" name="category" value="إلكترونيات" onchange="filterProducts()"> إلكترونيات وتقنية</label>
+                    <label><input type="radio" name="category" value="إلكترونيات" onchange="filterProducts()"> إلكترونيات وتقنية ذكية</label>
                     <label><input type="radio" name="category" value="أزياء" onchange="filterProducts()"> أزياء وموضة عالمية</label>
                     <label><input type="radio" name="category" value="منزل" onchange="filterProducts()"> معدات وتجهيزات منزلية</label>
                 </div>
                 <div class="filter-group">
-                    <h3>فلترة حسب السعر</h3>
+                    <h3>فلترة نطاق السعر</h3>
                     <label><input type="radio" name="pricerange" value="all" checked onchange="filterProducts()"> كل الأسعار</label>
                     <label><input type="radio" name="pricerange" value="low" onchange="filterProducts()"> أقل من 100 دينار</label>
                     <label><input type="radio" name="pricerange" value="high" onchange="filterProducts()"> أكثر من 100 دينار</label>
                 </div>
             </aside>
             <main>
-                <div class="ai-recommendation-banner">
+                <div class="ai-banner">
                     <div>
-                        <h4 style="color: #93c5fd; font-size: 1.05rem; margin-bottom: 0.2rem;">✨ نظام التوصية الذكي (AI Engine)</h4>
-                        <p style="font-size: 0.85rem; color: var(--text-muted);">تم اختيار هذه العروض خصيصاً بناءً على مؤشرات البحث العالمية والأسعار الأكثر تنافسية.</p>
+                        <h4 style="color: #38bdf8; font-size: 1.1rem; margin-bottom: 0.2rem;">✨ نظام المساعد الذكي الخارق (Neural AI Co-Pilot)</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">يقوم النظام بتحليل أسعار أضخم الأسواق لحظياً لضمان توفير أقل سعر وأعلى عائد للمشتري والتاجر.</p>
                     </div>
-                    <button class="btn-action" onclick="alert('تم تحديث العروض الذكية بناءً على أحدث خوارزميات السوق!')">تحديث المقترحات</button>
+                    <button class="btn-action" onclick="triggerAIOptimizer()">تحسين الأسعار تلقائياً بالذكاء الاصطناعي</button>
                 </div>
                 <div class="products-grid" id="productsGrid"></div>
             </main>
         </div>
     </div>
 
+    <!-- Details View -->
     <div id="detailsView" class="view-section">
-        <div class="main-container" style="display: block; max-width: 1000px;">
-            <button class="back-btn" onclick="switchView('home')">← العودة إلى قائمة المنتجات الرئيسية</button>
+        <div class="main-container" style="display: block; max-width: 1050px;">
+            <button class="back-btn" onclick="switchView('home')">← العودة إلى قائمة المنتجات الكونية</button>
             <div class="details-container" id="productDetailsContent"></div>
+        </div>
+    </div>
+
+    <!-- Seller Hub View -->
+    <div id="sellerHubView" class="view-section">
+        <div class="dashboard-container">
+            <button class="back-btn" onclick="switchView('home')">← العودة إلى واجهة المتجر الرئيسية</button>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>إجمالي أرباح ومبيعات المنصة</h4>
+                    <div class="value" id="totalRevenueStat">0.00 د.أ</div>
+                </div>
+                <div class="stat-card">
+                    <h4>الطلبات والعمليات النشطة</h4>
+                    <div class="value" id="activeOrdersStat">5 طلبات كونية</div>
+                </div>
+                <div class="stat-card">
+                    <h4>المنتجات المسجلة في المخزن</h4>
+                    <div class="value" id="totalProductsStat">8 منتجات</div>
+                </div>
+            </div>
+
+            <!-- إضافة منتج جديد -->
+            <div class="dashboard-section">
+                <h3>➕ إضافة منتج عابر للحدود للمخزن الموحد</h3>
+                <div class="interactive-box" style="margin-top:0;">
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div>
+                            <label>اسم المنتج:</label>
+                            <input type="text" id="newProdTitle" placeholder="أدخل اسم المنتج الخارق...">
+                        </div>
+                        <div>
+                            <label>السعر (بالدينار الأردني):</label>
+                            <input type="number" id="newProdPrice" placeholder="0.00">
+                        </div>
+                        <div>
+                            <label>المنصة المرتبطة:</label>
+                            <select id="newProdPlatform">
+                                <option value="amazon">Amazon Prime</option>
+                                <option value="ebay">eBay</option>
+                                <option value="alibaba">Alibaba</option>
+                                <option value="aliexpress">AliExpress</option>
+                                <option value="temu">Temu</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>التصنيف:</label>
+                            <select id="newProdCategory">
+                                <option value="إلكترونيات">إلكترونيات</option>
+                                <option value="أزياء">أزياء</option>
+                                <option value="منزل">منزل</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem;">
+                        <label>وصف المنتج:</label>
+                        <textarea id="newProdDesc" rows="3" placeholder="مواصفات وتفاصيل المنتج..."></textarea>
+                    </div>
+                    <button class="btn-action" style="margin-top: 1rem;" onclick="addNewProductFromHub()">إطلاق المنتج في كافة المنصات فوراً</button>
+                </div>
+            </div>
+
+            <!-- إدارة المخزون النشط -->
+            <div class="dashboard-section">
+                <h3>📦 المخزون الكوني المشترك للتاجر</h3>
+                <div style="overflow-x: auto;">
+                    <table class="data-table" id="sellerInventoryTable">
+                        <thead>
+                            <tr>
+                                <th>معرف السجل</th>
+                                <th>اسم المنتج</th>
+                                <th>المنصة الأم</th>
+                                <th>السعر الأساسي</th>
+                                <th>الإجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -569,7 +798,7 @@
     <div class="modal-overlay" id="cartModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>سلة المشتريات العالمية الموحدة</h2>
+                <h2>سلة المشتريات الكونّية الموحدة</h2>
                 <button class="close-modal" onclick="closeCartModal()">×</button>
             </div>
             <div id="cartItemsList"></div>
@@ -580,11 +809,11 @@
                     <span id="subtotalText">0.00</span>
                 </div>
                 <div class="summary-row">
-                    <span>رسوم الشحن الدولي واللوجستيات:</span>
+                    <span>رسوم الشحن الفضائي الدولي:</span>
                     <span id="shippingText">5.00</span>
                 </div>
                 <div class="summary-row">
-                    <span>الضرائب والجمارك المقدرة:</span>
+                    <span>الضرائب والجمارك الذكية:</span>
                     <span id="taxText">0.00</span>
                 </div>
                 <div class="summary-row total">
@@ -593,14 +822,14 @@
                 </div>
             </div>
 
-            <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: #60a5fa;">اختر بوابة الدفع المعتمدة:</h4>
+            <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: #38bdf8;">اختر بوابة الدفع المشفرة:</h4>
             <div class="payment-methods">
-                <div class="payment-option selected" onclick="selectPayment('visa', this)">بطاقة ائتمانية (Visa/MC)</div>
+                <div class="payment-option selected" onclick="selectPayment('visa', this)">بطاقة ائتمانية دولية</div>
                 <div class="payment-option" onclick="selectPayment('paypal', this)">PayPal الآمن</div>
-                <div class="payment-option" onclick="selectPayment('applepay', this)">Apple Pay / Google Pay</div>
+                <div class="payment-option" onclick="selectPayment('crypto', this)">عملات رقمية مشفرة</div>
             </div>
 
-            <button class="btn-checkout" onclick="checkout()">إتمام وإرسال الطلب الدولي الآمن</button>
+            <button class="btn-checkout" onclick="checkout()">إتمام الطلب الكوني الآمن فوراً</button>
         </div>
     </div>
 
@@ -608,16 +837,34 @@
     <div class="modal-overlay" id="trackingModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>نظام تتبع الشحنات العالمي</h2>
+                <h2>نظام تتبع الشحنات الفضائي اللحظي</h2>
                 <button class="close-modal" onclick="closeTrackingModal()">×</button>
             </div>
             <div class="interactive-box" style="margin-top:0;">
-                <label style="font-size:0.85rem; color:var(--text-muted);">أدخل رقم بوليصة الشحن (Tracking Number):</label>
-                <input type="text" id="trackInput" placeholder="مثال: GLX-98234-JO" style="margin-top:0.4rem;">
-                <button class="btn-action" style="margin-top:0.8rem; width:100%;" onclick="trackShipment()">تتبع مسار الشحنة الآن</button>
+                <label style="font-size:0.85rem; color:var(--text-muted);">أدخل رقم بوليصة التتبع الكوني:</label>
+                <input type="text" id="trackInput" placeholder="مثال: OMNI-9982-JO" style="margin-top:0.4rem;">
+                <button class="btn-action" style="margin-top:0.8rem; width:100%;" onclick="trackShipment()">تتبع موقع الشحنة الفضائي</button>
             </div>
             <div id="trackingResult" style="margin-top: 1.5rem; font-size: 0.9rem;"></div>
         </div>
+    </div>
+
+    <!-- Floating AI Chatbot -->
+    <div class="ai-chat-float">
+        <div class="ai-chat-box" id="aiChatBox">
+            <div class="ai-chat-header">
+                <span>🤖 مساعد GlobalX الذكي</span>
+                <button class="close-modal" onclick="toggleAIChat()" style="font-size:1.2rem;">×</button>
+            </div>
+            <div class="ai-chat-messages" id="aiChatMessages">
+                <div class="ai-msg">أهلاً بك يا محمد! أنا مساعدك الذكي في منصة Omniverse. كيف يمكنني مساعدتك في العصف الذهني أو صفقات التصدير والتجارة اليوم؟</div>
+            </div>
+            <div class="ai-chat-input-area">
+                <input type="text" id="aiUserInput" placeholder="اسأل المساعد الذكي..." onkeypress="handleAIChatKey(event)">
+                <button class="btn-action" style="padding: 0.4rem 0.8rem;" onclick="sendAIChat()">إرسال</button>
+            </div>
+        </div>
+        <button class="ai-chat-btn" onclick="toggleAIChat()">🤖</button>
     </div>
 
     <script>
@@ -629,53 +876,55 @@
         };
         let currentCurrency = 'JOD';
 
-        const products = [
+        let products = [
             { 
                 id: 1, title: 'لابتوب احترافي للألعاب والإنتاجية العالية', category: 'إلكترونيات', platform: 'amazon', 
                 price: 750.00, condition: 'جديد كلياً مع ضمان دولي Amazon Prime', desc: 'أداء مذهل مع معالج متطور وكارت شاشة مخصص لتشغيل أثقل البرامج وألعاب الجيل الجديد.', 
                 badge: 'الأكثر مبيعاً', rating: '4.9 / 5 (3,420 تقييم)', type: 'standard', moq: 1, 
-                shipping: 'شحن فائق السرعة ومجاني (Amazon Logistics)',
+                shipping: 'شحن فضائي سريع ومجاني',
                 specs: { "المعالج": "Core i9 الجيل الأحدث", "الذاكرة": "32 جيجابايت RAM", "التخزين": "1 تيرابايت NVMe SSD", "الضمان": "ضمان مصنعي شامل سنتين" }
             },
             { 
                 id: 2, title: 'ساعة كلاسيكية نادرة (نظام مزاد مباشر)', category: 'أزياء', platform: 'ebay', 
                 price: 120.00, condition: 'مجدد واحترافي', desc: 'ساعة أصلية نادرة تتبع نظام المزايدة الحية عبر منصة eBay مع عداد تنازلي نشط.', 
                 badge: 'مزاد حي نشط', rating: '4.8 / 5 (980 تقييم)', type: 'auction', currentBid: 135.00, timeLeft: '04:12:35', moq: 1,
-                shipping: 'شحن مؤمن بالكامل (eBay Global Shipping)',
+                shipping: 'شحن مؤمن بالكامل (eBay Global)',
                 specs: { "الماركة": "Swiss Heritage", "مادة السوار": "جلد إيطالي أصلي", "مقاومة الماء": "حتى 100 متر", "الحالة": "ممتازة جداً" }
             },
             { 
                 id: 3, title: 'خط إنتاج وتوريد مستلزمات ذكية (للشركات)', category: 'منزل', platform: 'alibaba', 
                 price: 2500.00, condition: 'مباشرة من المصنع الرئيسي (OEM/ODM)', desc: 'بيع بالجملة للشركات والتجار بأسعار متدرجة بناءً على كميات التوريد (MOQ).', 
                 badge: 'جملة المصانع', rating: '4.9 / 5 (510 تقييم)', type: 'wholesale', moq: 10, 
-                shipping: 'شحن تجاري دولي (بحري/جوي)',
+                shipping: 'شحن تجاري دولي متعدد الوسائط',
                 specs: { "بلد المنشأ": "المصانع الكبرى", "الحد الأدنى للطلب (MOQ)": "10 وحدات", "التجهيز": "خلال 5 أيام عمل", "التغليف": "مخصص للشركات والتجار" }
             },
             { 
                 id: 4, title: 'سماعات لاسلكية ذكية عازلة للضوضاء', category: 'إلكترونيات', platform: 'aliexpress', 
                 price: 28.50, condition: 'جديد بعبوة المصنع', desc: 'أفضل قيمة مقابل سعر مع شحن اقتصادي عالمي وعروض يومية متجددة.', 
                 badge: 'تخفيضات كبرى', rating: '4.6 / 5 (14,200 تقييم)', type: 'standard', moq: 1, 
-                shipping: 'شحن اقتصادي معتمد (AliExpress Standard)',
+                shipping: 'شحن اقتصادي معتمد',
                 specs: { "الإصدار": "بلوتوث 5.4 متطور", "البطارية": "40 ساعة تشغيل متواصل", "العزل": "Active Noise Cancellation", "اللون": "فضي معدني" }
             },
             { 
-                id: 5, title: 'جاكيت شتوي جلدي فاخر مقاوم للرياح', category: 'أزياء', platform: 'amazon', 
-                price: 85.00, condition: 'جديد مع إرجاع مجاني خلال 30 يوم', desc: 'خامة عالمية راقية، تصميم عصري يناسب كافة الأوقات والمناسبات.', 
-                badge: 'مميز', rating: '4.7 / 5 (1,950 تقييم)', type: 'standard', moq: 1, 
-                shipping: 'شحن محلي سريع',
-                specs: { "المادة الأساسية": "جلد طبيعي فاخر مضاد للمياه", "الإغلاق": "سحاب معدني مقاوم للصدأ", "الجيوب": "جيوب داخلية آمنة", "العناية": "تنظيف متخصص فقط" }
+                id: 5, title: 'طقم أواني منزلية ذكية فائقة المتانة', category: 'منزل', platform: 'temu', 
+                price: 45.00, condition: 'جديد ومباشر من المصنع', desc: 'عروض السوبر المباشرة عبر منصة Temu بجودة تصنيع فائقة وأسعار تنافسية.', 
+                badge: 'عرض فائق', rating: '4.7 / 5 (8,900 تقييم)', type: 'standard', moq: 1, 
+                shipping: 'شحن مباشر سريع',
+                specs: { "المادة": "ستانلس ستيل مقاوم للصدأ", "القطع": "12 قطعة متكاملة", "المانع": "غير قابل للالتصاق" }
             },
             { 
                 id: 6, title: 'روبوت تنظيف منزلي ذكي متطور', category: 'منزل', platform: 'aliexpress', 
                 price: 195.00, condition: 'جديد كلياً بضمان الوكيل', desc: 'تنظيف بالمسح والشفط الذكي مع خريطة تفاعلية للمنزل عبر التطبيق.', 
                 badge: 'عرض خاص', rating: '4.8 / 5 (2,300 تقييم)', type: 'standard', moq: 1, 
                 shipping: 'شحن دولي سريع',
-                specs: { "قوة الشفط": "4000 باسكال", "الملاحة": "نظام LiDAR الذكي", "البطارية": "تغطية كاملة للمنزل بشحنة واحدة", "التطبيق": "متوافق مع أندرويد و iOS" }
+                specs: { "قوة الشفط": "4000 باسكال", "الملاحة": "نظام LiDAR الذكي", "البطارية": "تغطية كاملة للمنزل بشحنة واحدة" }
             }
         ];
 
         let cart = [];
         let selectedPaymentMethod = 'visa';
+        let totalRevenue = 1890.00;
+        let currentActiveProductId = null;
 
         function formatPrice(amountInJOD) {
             const cfg = exchangeRates[currentCurrency];
@@ -687,20 +936,16 @@
             currentCurrency = document.getElementById('currencySelector').value;
             filterProducts();
             updateCartUI();
-            const detailsActive = document.getElementById('detailsView').classList.contains('active');
-            if (detailsActive) {
-                const currentTitle = document.querySelector('.details-info h1');
-                if (currentTitle) {
-                    const found = products.find(p => p.title === currentTitle.innerText);
-                    if (found) showProductDetails(found.id);
-                }
+            updateSellerHubUI();
+            if (currentActiveProductId !== null) {
+                showProductDetails(currentActiveProductId);
             }
         }
 
         function renderProducts(items) {
             const grid = document.getElementById('productsGrid');
             if (items.length === 0) {
-                grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 4rem;">عذراً، لم نتمكن من العثور على منتجات تطابق معايير البحث المحددة.</p>`;
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 4rem;">عذراً، لم نتمكن من العثور على منتجات تطابق معايير البحث في المنظومة.</p>`;
                 return;
             }
             grid.innerHTML = items.map(p => `
@@ -743,10 +988,16 @@
         function switchView(viewName) {
             document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
             if (viewName === 'home') {
+                currentActiveProductId = null;
                 document.getElementById('homeView').classList.add('active');
                 window.scrollTo(0, 0);
             } else if (viewName === 'details') {
                 document.getElementById('detailsView').classList.add('active');
+                window.scrollTo(0, 0);
+            } else if (viewName === 'sellerHub') {
+                currentActiveProductId = null;
+                document.getElementById('sellerHubView').classList.add('active');
+                updateSellerHubUI();
                 window.scrollTo(0, 0);
             }
         }
@@ -754,24 +1005,33 @@
         function showProductDetails(id) {
             const p = products.find(item => item.id === id);
             if (!p) return;
+            currentActiveProductId = id;
 
             let interactiveHTML = '';
             if (p.type === 'auction') {
                 interactiveHTML = `
                     <div class="interactive-box">
                         <strong>⚡ نظام مزاد eBay الحي والعد التنازلي:</strong>
-                        <p style="font-size:0.85rem; color: var(--text-muted); margin-top:0.3rem;">السعر الحالي للمزاد: <span style="color:#34d399; font-weight:bold;">${formatPrice(p.currentBid)}</span> | ينتهي خلال: <span style="color:#f59e0b; font-weight:bold;">${p.timeLeft}</span></p>
+                        <p style="font-size:0.85rem; color: var(--text-muted); margin-top:0.3rem;">السعر الحالي: <span style="color:#34d399; font-weight:bold;">${formatPrice(p.currentBid)}</span> | ينتهي خلال: <span style="color:#f59e0b; font-weight:bold;">${p.timeLeft}</span></p>
                         <input type="number" id="bidAmountInput" placeholder="أدخل مبلغ المزايدة الأعلى..." min="${p.currentBid + 1}">
-                        <button class="btn-action" style="margin-top:0.6rem; width:100%;" onclick="placeBid(${p.id})">تقديم مزايدة حية فورية</button>
+                        <button class="btn-action" style="margin-top:0.6rem; width:100%;" onclick="placeBid(${p.id})">تقديم مزايدة حية فوريّة</button>
                     </div>
                 `;
             } else if (p.type === 'wholesale') {
                 interactiveHTML = `
                     <div class="interactive-box">
                         <strong>🏭 نظام شرائح الأسعار وتوريد المصانع (Alibaba MOQ):</strong>
-                        <p style="font-size:0.85rem; color: var(--text-muted); margin-top:0.3rem;">الحد الأدنى للطلب: <strong>${p.moq} وحدات</strong> (كلما زادت الكمية قل سعر الوحدة تلقائياً).</p>
+                        <p style="font-size:0.85rem; color: var(--text-muted); margin-top:0.3rem;">الحد الأدنى: <strong>${p.moq} وحدات</strong> (خصم تلقائي للكميات الكبيرة).</p>
                         <input type="number" id="qtyInput" value="${p.moq}" min="${p.moq}" onchange="updateWholesalePrice(this, ${p.price})">
-                        <p style="margin-top:0.6rem; font-size:0.9rem;">الإجمالي التجاري للكمية المحددة: <span id="wholesaleTotal" style="color:#34d399; font-weight:bold;">${formatPrice(p.price * p.moq)}</span></p>
+                        <p style="margin-top:0.6rem; font-size:0.9rem;">الإجمالي التجاري: <span id="wholesaleTotal" style="color:#34d399; font-weight:bold;">${formatPrice(p.price * p.moq)}</span></p>
+                    </div>
+                `;
+            } else {
+                interactiveHTML = `
+                    <div class="interactive-box">
+                        <strong>🤖 ميزة مفاوض الذكاء الاصطناعي (AI Price Negotiator):</strong>
+                        <p style="font-size:0.85rem; color: var(--text-muted); margin-top:0.3rem;">اضغط لتشغيل المفاوض الآلي للحصول على خصم إضافي حتى 10%.</p>
+                        <button class="btn-action" style="margin-top:0.6rem; width:100%; background:var(--accent);" onclick="negotiateAI(${p.id})">بدء التفاوض الذكي للحصول على خصم</button>
                     </div>
                 `;
             }
@@ -783,7 +1043,7 @@
                     rows += `<tr><th>${key}</th><td>${value}</td></tr>`;
                 }
                 specsHTML = `
-                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.6rem; color: #60a5fa;">المواصفات الفنية التفصيلية:</h4>
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.6rem; color: #38bdf8;">المواصفات الفنية التفصيلية:</h4>
                     <table class="specs-table">${rows}</table>
                 `;
             }
@@ -792,9 +1052,9 @@
             container.innerHTML = `
                 <div class="details-img-box">${p.title}</div>
                 <div class="details-info">
-                    <span class="platform-tag ${p.platform}" style="position:relative; display:inline-block; margin-bottom:0.75rem;">المنصة: ${p.platform.toUpperCase()}</span>
+                    <span class="platform-tag ${p.platform}" style="position:relative; display:inline-block; margin-bottom:0.75rem;">المنصة الأم: ${p.platform.toUpperCase()}</span>
                     <h1>${p.title}</h1>
-                    <div class="meta">⭐ تقييم الموثوقية العالمي: ${p.rating}</div>
+                    <div class="meta">⭐ تقييم الموثوقية الكوني: ${p.rating}</div>
                     <div class="meta">📋 حالة المنتج: <strong>${p.condition}</strong></div>
                     <div class="meta">📦 معايير الشحن: ${p.shipping}</div>
                     <p style="color: var(--text-muted); margin-bottom: 1.2rem; line-height: 1.7;">${p.desc}</p>
@@ -803,10 +1063,27 @@
                     ${interactiveHTML}
 
                     <div class="price" id="displayPrice" style="margin-bottom: 1.5rem; font-size: 1.8rem; margin-top:1rem;">${formatPrice(p.price)}</div>
-                    <button class="btn-action" style="padding: 0.8rem 2rem; font-size: 1.05rem; width:100%;" onclick="addToCart(${p.id})">إضافة إلى سلة الشراء العالمية الموحدة</button>
+                    <button class="btn-action" style="padding: 0.8rem 2rem; font-size: 1.05rem; width:100%;" onclick="addToCart(${p.id})">إضافة إلى سلة الشراء الكونّية</button>
                 </div>
             `;
             switchView('details');
+        }
+
+        function negotiateAI(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            let discount = p.price * 0.08;
+            p.price = parseFloat((p.price - discount).toFixed(2));
+            alert(`نجح المفاوض الآلي! وافق التاجر والمصنع على منحك خصماً خاصاً بنسبة 8%. السعر الجديد: ${formatPrice(p.price)}`);
+            showProductDetails(id);
+        }
+
+        function triggerAIOptimizer() {
+            products.forEach(p => {
+                if (p.price > 50) p.price = parseFloat((p.price * 0.95).toFixed(2));
+            });
+            filterProducts();
+            alert('تم تشغيل خوارزميات الذكاء الاصطناعي بنجاح وتحديث الأسعار لتصبح الأرخص عالمياً في المنظومة!');
         }
 
         function placeBid(id) {
@@ -814,18 +1091,17 @@
             const val = parseFloat(bidInput.value);
             const p = products.find(item => item.id === id);
             if (isNaN(val) || val <= p.currentBid) {
-                alert('يجب أن تكون قيمة المزايدة أعلى من السعر الحالي للمزاد!');
+                alert('يجب أن تكون قيمة المزايدة أعلى من السعر الحالي!');
                 return;
             }
             p.currentBid = val;
             p.price = val;
-            alert(`تم تسجيل مزايدتك بنجاح بقيمة ${formatPrice(val)} عبر منصة eBay وتم تحديث حالة السجل الحي!`);
+            alert(`تم تسجيل مزايدتك بنجاح بقيمة ${formatPrice(val)} عبر منصة eBay المدمجة!`);
             showProductDetails(id);
         }
 
         function updateWholesalePrice(input, basePrice) {
             let qty = parseInt(input.value) || 1;
-            // تخفيض تلقائي بنسبة 5% للكميات الكبيرة كدليل على معايير علي بابا المتقدمة
             let discountMultiplier = qty >= 20 ? 0.90 : (qty >= 10 ? 0.95 : 1.00);
             let total = qty * basePrice * discountMultiplier;
             document.getElementById('wholesaleTotal').innerText = formatPrice(total);
@@ -849,14 +1125,14 @@
 
             cart.push({ ...p, purchasedPrice: finalPrice, quantity: qty });
             updateCartUI();
-            alert(`تمت إضافة المنتج بنجاح إلى سلة الشراء عبر منصة ${p.platform.toUpperCase()}!`);
+            alert(`تمت إضافة المنتج بنجاح إلى السلة الكونّية عبر منصة ${p.platform.toUpperCase()}!`);
         }
 
         function updateCartUI() {
             document.getElementById('cartCount').innerText = cart.length;
             const list = document.getElementById('cartItemsList');
             if (cart.length === 0) {
-                list.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 2rem;">سلة المشتريات فارغة حالياً.</p>`;
+                list.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 2rem;">سلة المشتريات الكونّية فارغة حالياً.</p>`;
                 document.getElementById('subtotalText').innerText = formatPrice(0);
                 document.getElementById('shippingText').innerText = formatPrice(0);
                 document.getElementById('taxText').innerText = formatPrice(0);
@@ -878,8 +1154,8 @@
                 `;
             }).join('');
 
-            let shippingFee = cart.length > 0 ? 10.00 : 0.00;
-            let estimatedTax = subtotal * 0.05; 
+            let shippingFee = cart.length > 0 ? 8.00 : 0.00;
+            let estimatedTax = subtotal * 0.04; 
             let grandTotal = subtotal + shippingFee + estimatedTax;
 
             document.getElementById('subtotalText').innerText = formatPrice(subtotal);
@@ -909,30 +1185,126 @@
             const code = document.getElementById('trackInput').value.trim();
             const res = document.getElementById('trackingResult');
             if (!code) {
-                res.innerHTML = `<p style="color: var(--danger);">الرجاء إدخال رقم بوليصة شحن صالح للاستعلام.</p>`;
+                res.innerHTML = `<p style="color: var(--danger);">الرجاء إدخال رقم بوليصة تتبع صحيح.</p>`;
                 return;
             }
             res.innerHTML = `
                 <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid var(--accent); padding: 1rem; border-radius: 0.6rem;">
-                    <strong style="color: var(--accent);">حالة الشحنة (${code}): قيد الشحن الدولي الجوي</strong>
-                    <p style="margin-top: 0.4rem; font-size: 0.85rem; color: var(--text-muted);">📍 المحطة الحالية: مركز التوزيع الاقليمي الرئيسي - جارٍ إنهاء إجراءات الجمارك والتوصيل المحلي.</p>
+                    <strong style="color: var(--accent);">🛰️ مسار الشحنة (${code}): قيد الشحن الفضائي العابر للقارات</strong>
+                    <p style="margin-top: 0.4rem; font-size: 0.85rem; color: var(--text-muted);">📍 المحطة الحالية: مركز التوزيع الفائق والجمارك الذكية - في طريقه للتوصيل النهائي بمنتهى السرعة.</p>
                 </div>
             `;
         }
 
         function checkout() {
             if (cart.length === 0) {
-                alert('سلة التسوق فارغة!');
+                alert('سلة التسوق الكونّية فارغة!');
                 return;
             }
-            alert(`تم إتمام الطلب بنجاح تام عبر بوابة الدفع الآمنة (${selectedPaymentMethod.toUpperCase()}) وفق معايير الحماية العالمية وتشفير البيانات المالية!`);
+            let spent = cart.reduce((acc, item) => acc + item.purchasedPrice, 0);
+            totalRevenue += spent;
+            alert(`تم إتمام الطلب الكوني بنجاح عبر بوابة الدفع الآمنة ومشفرة البيانات (${selectedPaymentMethod.toUpperCase()})!`);
             cart = [];
             updateCartUI();
             closeCartModal();
+        }
+
+        function updateSellerHubUI() {
+            document.getElementById('totalRevenueStat').innerText = formatPrice(totalRevenue);
+            document.getElementById('totalProductsStat').innerText = `${products.length} منتجات`;
+            
+            const tbody = document.querySelector('#sellerInventoryTable tbody');
+            tbody.innerHTML = products.map(p => `
+                <tr>
+                    <td>#OMNI-${p.id}</td>
+                    <td><strong>${p.title}</strong></td>
+                    <td><span class="platform-tag ${p.platform}" style="position:relative; display:inline-block;">${p.platform.toUpperCase()}</span></td>
+                    <td>${formatPrice(p.price)}</td>
+                    <td><button onclick="deleteProduct(${p.id})" style="background:var(--danger); color:white; border:none; padding:0.3rem 0.7rem; border-radius:0.4rem; cursor:pointer; font-weight:bold;">حذف</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function addNewProductFromHub() {
+            const title = document.getElementById('newProdTitle').value.trim();
+            const price = parseFloat(document.getElementById('newProdPrice').value);
+            const platform = document.getElementById('newProdPlatform').value;
+            const category = document.getElementById('newProdCategory').value;
+            const desc = document.getElementById('newProdDesc').value.trim();
+
+            if (!title || isNaN(price) || price <= 0) {
+                alert('الرجاء إدخال اسم المنتج وسعر صحيح.');
+                return;
+            }
+
+            const newId = products.length ? products[products.length - 1].id + 1 : 1;
+            products.push({
+                id: newId,
+                title: title,
+                category: category,
+                platform: platform,
+                price: price,
+                condition: 'جديد معتمد بالمنظومة',
+                desc: desc || 'منتج خارق أضيف عبر غرفة تحكم التاجر.',
+                badge: 'جديد',
+                rating: '5.0 / 5 (تقييم كوني)',
+                type: 'standard',
+                moq: 1,
+                shipping: 'شحن فوري عابر للحدود',
+                specs: { "الحالة": "أصلي معتمد", "الضمان": "ضمان المنظومة الشامل" }
+            });
+
+            document.getElementById('newProdTitle').value = '';
+            document.getElementById('newProdPrice').value = '';
+            document.getElementById('newProdDesc').value = '';
+            
+            filterProducts();
+            updateSellerHubUI();
+            alert('تم إطلاق المنتج وإضافته بنجاح إلى شبكة المنصات العالمية مجتمعة!');
+        }
+
+        function deleteProduct(id) {
+            const index = products.findIndex(p => p.id === id);
+            if (index > -1) {
+                products.splice(index, 1);
+                filterProducts();
+                updateSellerHubUI();
+                alert('تم حذف المنتج من المخزن الكوني بنجاح.');
+            }
+        }
+
+        /* AI Chatbot Logic */
+        function toggleAIChat() {
+            const box = document.getElementById('aiChatBox');
+            box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function handleAIChatKey(e) {
+            if (e.key === 'Enter') sendAIChat();
+        }
+
+        function sendAIChat() {
+            const input = document.getElementById('aiUserInput');
+            const txt = input.value.trim();
+            if (!txt) return;
+
+            const msgContainer = document.getElementById('aiChatMessages');
+            msgContainer.innerHTML += `<div class="ai-msg" style="background:rgba(16,185,129,0.1); border-right-color:var(--accent);">أنت: ${txt}</div>`;
+            input.value = '';
+
+            setTimeout(() => {
+                let reply = "بصفتي مساعد Omniverse الذكي، أنا جاهز لمساعدتك في استراتيجيات البيع الجملة، والتسعير التنافسي، أو تحليل الأسواق العالمية.";
+                if (txt.includes('سعر') || txt.includes('رخيص')) {
+                    reply = "أنصحك بتفعيل خوارزمية 'تحسين الأسعار التلقائي' من أعلى الصفحة لضمان أقل تكلفة ممكنة مقارنة بالمتاجر الأخرى!";
+                } else if (txt.includes('شحن')) {
+                    reply = "جميع الشحنات في نظامنا تتبع بروتوكول الشحن الفضائي المباشر مع توفير تتبع لحظي عبر الأقمار الصناعية.";
+                }
+                msgContainer.innerHTML += `<div class="ai-msg">مساعد Omniverse: ${reply}</div>`;
+                msgContainer.scrollTop = msgContainer.scrollHeight;
+            }, 600);
         }
 
         renderProducts(products);
     </script>
 </body>
 </html>
-
