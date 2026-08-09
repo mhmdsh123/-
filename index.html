@@ -1,1310 +1,1302 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GlobalX Omniverse - المنصة الخارقة العابرة للحدود وعملاق التجارة الذكية</title>
-    <style>
-        :root {
-            --bg-main: #02040a;
-            --bg-card: #090e1a;
-            --bg-glass: rgba(9, 14, 26, 0.85);
-            --primary: #3b82f6;
-            --primary-hover: #2563eb;
-            --accent: #10b981;
-            --neon-glow: #06b6d4;
-            --text-main: #f1f5f9;
-            --text-muted: #64748b;
-            --border: #1e293b;
-            --danger: #ef4444;
-            --warning: #f59e0b;
-            --amazon-color: #fbbf24;
-            --ebay-color: #3b82f6;
-            --alibaba-color: #f97316;
-            --aliexpress-color: #f43f5e;
-            --temu-color: #ec4899;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            line-height: 1.7;
-            padding-bottom: 5rem;
-            overflow-x: hidden;
-        }
-        /* Quantum Glow Effects */
-        .quantum-glow {
-            box-shadow: 0 0 25px rgba(59, 130, 246, 0.25);
-            border: 1px solid rgba(59, 130, 246, 0.4);
-        }
-        .utility-bar {
-            background: linear-gradient(90deg, #020617, #0f172a, #020617);
-            border-bottom: 1px solid var(--border);
-            font-size: 0.8rem;
-            color: #38bdf8;
-            padding: 0.5rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            letter-spacing: 0.5px;
-        }
-        header {
-            background: var(--bg-glass);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
-            gap: 1.5rem;
-            flex-wrap: wrap;
-        }
-        .logo {
-            font-size: 1.9rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, #60a5fa, #38bdf8, #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            cursor: pointer;
-            letter-spacing: -0.5px;
-            filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.4));
-        }
-        .header-controls {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            flex-wrap: wrap;
-        }
-        .currency-select {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            padding: 0.5rem 1rem;
-            border-radius: 2rem;
-            cursor: pointer;
-            font-weight: 600;
-            outline: none;
-            transition: all 0.3s;
-        }
-        .currency-select:hover { border-color: var(--primary); }
-        .search-container {
-            flex-grow: 1;
-            max-width: 450px;
-            position: relative;
-        }
-        .search-container input {
-            width: 100%;
-            padding: 0.75rem 3rem 0.75rem 1.2rem;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 2rem;
-            color: var(--text-main);
-            font-size: 0.95rem;
-            outline: none;
-            transition: all 0.3s;
-        }
-        .search-container input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25);
-        }
-        .search-icon {
-            position: absolute;
-            right: 1.2rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-        }
-        .nav-actions {
-            display: flex;
-            gap: 0.6rem;
-            flex-wrap: wrap;
-        }
-        .icon-btn {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            padding: 0.5rem 1.1rem;
-            border-radius: 2rem;
-            cursor: pointer;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.2s;
-            font-size: 0.85rem;
-        }
-        .icon-btn:hover {
-            background: rgba(59, 130, 246, 0.15);
-            border-color: var(--primary);
-            color: #60a5fa;
-        }
-        .main-container {
-            max-width: 1500px;
-            margin: 2rem auto;
-            padding: 0 1.5rem;
-            display: grid;
-            grid-template-columns: 280px 1fr;
-            gap: 2rem;
-        }
-        @media (max-width: 992px) {
-            .main-container { grid-template-columns: 1fr; }
-        }
-        .filters-sidebar {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            padding: 1.5rem;
-            height: fit-content;
-            box-shadow: 0 4px 25px rgba(0,0,0,0.3);
-        }
-        .filter-group {
-            margin-bottom: 1.8rem;
-        }
-        .filter-group h3 {
-            font-size: 1.05rem;
-            margin-bottom: 0.9rem;
-            color: #38bdf8;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.4rem;
-        }
-        .filter-group label {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 0.6rem;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-size: 0.9rem;
-            transition: color 0.2s;
-        }
-        .filter-group label:hover { color: var(--text-main); }
-        
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-        .product-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            cursor: pointer;
-        }
-        .product-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px -10px rgba(59, 130, 246, 0.4);
-            border-color: rgba(59, 130, 246, 0.6);
-        }
-        .product-img {
-            height: 200px;
-            background: linear-gradient(135deg, #050b14, #1e293b);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            font-weight: bold;
-            font-size: 1rem;
-            text-align: center;
-            padding: 1rem;
-            position: relative;
-        }
-        .product-body {
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-        .product-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            margin-bottom: 0.4rem;
-            color: var(--text-main);
-        }
-        .product-desc {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            margin-bottom: 1rem;
-            flex-grow: 1;
-        }
-        .product-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: auto;
-            border-top: 1px solid var(--border);
-            padding-top: 0.85rem;
-        }
-        .price {
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: #34d399;
-        }
-        .btn-action {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 0.5rem 1rem;
-            border-radius: 0.6rem;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.85rem;
-            transition: all 0.2s;
-        }
-        .btn-action:hover {
-            background: var(--primary-hover);
-            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
-        }
-        .badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: var(--danger);
-            color: white;
-            padding: 0.2rem 0.6rem;
-            font-size: 0.7rem;
-            border-radius: 2rem;
-            font-weight: 700;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-            z-index: 2;
-        }
-        .platform-tag {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            padding: 0.2rem 0.6rem;
-            font-size: 0.65rem;
-            border-radius: 0.4rem;
-            font-weight: 800;
-            color: #000;
-            letter-spacing: 0.5px;
-            z-index: 2;
-        }
-        .amazon { background-color: var(--amazon-color); }
-        .ebay { background-color: var(--ebay-color); color: #fff; }
-        .alibaba { background-color: var(--alibaba-color); color: #fff; }
-        .aliexpress { background-color: var(--aliexpress-color); color: #fff; }
-        .temu { background-color: var(--temu-color); color: #fff; }
-
-        .view-section { display: none; }
-        .view-section.active { display: block; }
-
-        .details-container {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            padding: 2.5rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2.5rem;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
-        }
-        @media (max-width: 768px) {
-            .details-container { grid-template-columns: 1fr; }
-        }
-        .details-img-box {
-            background: linear-gradient(135deg, #050b14, #1e293b);
-            border-radius: 0.85rem;
-            height: 380px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            font-weight: bold;
-            color: var(--text-muted);
-            text-align: center;
-            padding: 1.5rem;
-            border: 1px solid var(--border);
-        }
-        .details-info h1 { font-size: 2rem; margin-bottom: 0.75rem; font-weight: 800; }
-        .details-info .meta { color: var(--text-muted); margin-bottom: 0.6rem; font-size: 0.95rem; }
-        .back-btn {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            padding: 0.6rem 1.2rem;
-            border-radius: 0.6rem;
-            cursor: pointer;
-            margin-bottom: 1.5rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.2s;
-        }
-        .back-btn:hover { background: var(--border); }
-
-        .specs-table {
-            width: 100%;
-            margin: 1.2rem 0;
-            border-collapse: collapse;
-            font-size: 0.9rem;
-        }
-        .specs-table th, .specs-table td {
-            border: 1px solid var(--border);
-            padding: 0.7rem;
-            text-align: right;
-        }
-        .specs-table th {
-            background: #0f172a;
-            color: #38bdf8;
-            width: 35%;
-        }
-
-        .interactive-box {
-            background: rgba(59, 130, 246, 0.05);
-            border: 1px dashed var(--primary);
-            padding: 1.2rem;
-            border-radius: 0.75rem;
-            margin: 1.2rem 0;
-        }
-        .interactive-box input, .interactive-box select, .interactive-box textarea {
-            width: 100%;
-            padding: 0.65rem;
-            background: var(--bg-main);
-            border: 1px solid var(--border);
-            color: white;
-            border-radius: 0.4rem;
-            margin-top: 0.5rem;
-            outline: none;
-        }
-
-        .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(2, 4, 10, 0.88);
-            backdrop-filter: blur(8px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-        }
-        .modal-content {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 1.2rem;
-            width: 90%;
-            max-width: 680px;
-            padding: 2.5rem;
-            max-height: 90vh;
-            overflow-y: auto;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
-        }
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 1rem;
-        }
-        .close-modal { background: none; border: none; color: var(--text-muted); font-size: 1.8rem; cursor: pointer; }
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid var(--border);
-        }
-        
-        .checkout-summary-box {
-            background: rgba(255,255,255, 0.02);
-            border: 1px solid var(--border);
-            padding: 1.2rem;
-            border-radius: 0.75rem;
-            margin: 1.2rem 0;
-            font-size: 0.95rem;
-        }
-        .summary-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.6rem;
-            color: var(--text-muted);
-        }
-        .summary-row.total {
-            color: #34d399;
-            font-weight: 800;
-            font-size: 1.3rem;
-            border-top: 1px solid var(--border);
-            padding-top: 0.8rem;
-            margin-top: 0.8rem;
-        }
-
-        .payment-methods {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.75rem;
-            margin: 1.2rem 0;
-        }
-        .payment-option {
-            background: var(--bg-main);
-            border: 1px solid var(--border);
-            padding: 0.85rem;
-            border-radius: 0.6rem;
-            text-align: center;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 700;
-            transition: all 0.2s;
-        }
-        .payment-option.selected {
-            border-color: var(--primary);
-            background: rgba(59, 130, 246, 0.15);
-            color: #60a5fa;
-            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
-        }
-
-        .btn-checkout {
-            width: 100%;
-            background: var(--accent);
-            color: white;
-            border: none;
-            padding: 0.85rem;
-            border-radius: 0.6rem;
-            font-weight: 800;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: background 0.2s;
-            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
-        }
-        .btn-checkout:hover { background: #059669; }
-
-        .ai-banner {
-            background: linear-gradient(135deg, #1e1b4b, #0f172a, #312e81);
-            border: 1px solid #4338ca;
-            padding: 1.2rem 1.5rem;
-            border-radius: 1rem;
-            margin-bottom: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            box-shadow: 0 10px 30px rgba(67, 56, 202, 0.2);
-        }
-
-        .dashboard-container {
-            max-width: 1400px;
-            margin: 2rem auto;
-            padding: 0 1.5rem;
-        }
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-        .stat-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            padding: 1.5rem;
-            box-shadow: 0 4px 25px rgba(0,0,0,0.3);
-        }
-        .stat-card h4 {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 0.5rem;
-        }
-        .stat-card .value {
-            font-size: 1.9rem;
-            font-weight: 800;
-            color: #38bdf8;
-        }
-        .dashboard-section {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            padding: 2rem;
-            margin-bottom: 2rem;
-        }
-        .dashboard-section h3 {
-            margin-bottom: 1.2rem;
-            font-size: 1.2rem;
-            color: #38bdf8;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.6rem;
-        }
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.9rem;
-        }
-        .data-table th, .data-table td {
-            border: 1px solid var(--border);
-            padding: 0.85rem;
-            text-align: right;
-        }
-        .data-table th {
-            background: #0f172a;
-            color: #93c5fd;
-        }
-
-        /* AI Chatbot Floating Box */
-        .ai-chat-float {
-            position: fixed;
-            bottom: 25px;
-            left: 25px;
-            z-index: 1500;
-        }
-        .ai-chat-btn {
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-            color: white;
-            border: none;
-            width: 60px; height: 60px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5);
-            transition: transform 0.3s;
-        }
-        .ai-chat-btn:hover { transform: scale(1.1); }
-        .ai-chat-box {
-            position: absolute;
-            bottom: 75px;
-            left: 0;
-            width: 350px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            display: none;
-            flex-direction: column;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-            overflow: hidden;
-        }
-        .ai-chat-header {
-            background: #0f172a;
-            padding: 1rem;
-            font-weight: bold;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border);
-            color: #38bdf8;
-        }
-        .ai-chat-messages {
-            height: 250px;
-            padding: 1rem;
-            overflow-y: auto;
-            font-size: 0.85rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-        .ai-msg {
-            background: rgba(59, 130, 246, 0.1);
-            padding: 0.6rem 0.9rem;
-            border-radius: 0.6rem;
-            border-right: 3px solid var(--primary);
-        }
-        .ai-chat-input-area {
-            display: flex;
-            padding: 0.75rem;
-            border-top: 1px solid var(--border);
-            background: var(--bg-main);
-            gap: 0.5rem;
-        }
-        .ai-chat-input-area input {
-            flex-grow: 1;
-            padding: 0.5rem;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            color: white;
-            border-radius: 0.4rem;
-            outline: none;
-            font-size: 0.85rem;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سوق الدنيا العالمي — مزادات، تجزئة، وجملة عالمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6EC;
+  --bg-alt:#F0E8D6;
+  --paper:#FFFDF8;
+  --navy:#13213E;
+  --navy-2:#1C3059;
+  --gold:#C99A2E;
+  --gold-light:#E8C465;
+  --green:#1B4332;
+  --green-light:#2D6A4F;
+  --terracotta:#B3401D;
+  --alibaba-orange:#FF6600;
+  --text:#201B12;
+  --muted:#786E5C;
+  --line:#E3D9C1;
+  --white:#FFFFFF;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(20,15,5,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',sans-serif;line-height:1.6;}
+h1,h2,h3,h4,.display{font-family:'Cairo',sans-serif;margin:0;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+img,svg{display:block;}
+::selection{background:var(--gold-light);}
+.container{max-width:1280px;margin:0 auto;padding:0 22px;}
+.topstrip{background:var(--navy);color:#DCE3F0;font-size:12.5px;}
+.topstrip .container{display:flex;justify-content:space-between;align-items:center;height:34px;}
+.topstrip span{opacity:.8;}
+.topstrip .strip-links{display:flex;gap:16px;}
+.topstrip .strip-links a:hover{color:var(--gold-light);}
+header.main{background:linear-gradient(180deg,var(--navy-2),var(--navy));color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 4px 18px rgba(0,0,0,.18);}
+.header-row{display:flex;align-items:center;gap:20px;padding:14px 0;}
+.logo{display:flex;align-items:center;gap:9px;font-family:'Cairo',sans-serif;font-weight:900;font-size:22px;white-space:nowrap;}
+.logo .mark{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--alibaba-orange));display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);}
+.logo small{display:block;font-family:'Tajawal';font-weight:400;font-size:10px;color:#B9C2D6;letter-spacing:.3px;}
+.searchbar{flex:1;display:flex;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.15);}
+.searchbar select{border:none;background:#F0EDE4;color:var(--text);padding:0 10px;font-family:inherit;font-size:13px;border-left:1px solid var(--line);}
+.searchbar input{flex:1;border:none;padding:12px 14px;font-family:inherit;font-size:14px;color:var(--text);outline:none;}
+.searchbar button{background:var(--gold);color:var(--navy);padding:0 18px;font-weight:800;font-size:13.5px;display:flex;align-items:center;gap:6px;}
+.searchbar button:hover{background:var(--gold-light);}
+.header-actions{display:flex;align-items:center;gap:12px;position:relative;}
+.head-btn{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#DCE3F0;position:relative;min-width:44px;padding:4px;}
+.head-btn .ic{font-size:18px;}
+.head-btn:hover{color:var(--gold-light);}
+.badge{position:absolute;top:-4px;left:-6px;background:var(--terracotta);color:#fff;font-size:10px;font-weight:800;border-radius:50%;width:17px;height:17px;display:flex;align-items:center;justify-content:center;}
+.dropdown-panel{position:absolute;top:56px;left:0;background:var(--paper);color:var(--text);width:320px;max-width:88vw;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.25);border:1px solid var(--line);z-index:80;display:none;overflow:hidden;}
+.dropdown-panel.open{display:block;}
+.dropdown-head{padding:12px 16px;background:var(--bg-alt);font-weight:800;font-size:13.5px;color:var(--navy);}
+.dropdown-body{max-height:340px;overflow-y:auto;}
+.notif-item{padding:12px 16px;border-bottom:1px solid var(--line);font-size:12.5px;display:flex;gap:10px;}
+.notif-item .ic{font-size:16px;}
+.notif-item .t{color:var(--muted);font-size:11px;margin-top:2px;}
+nav.catnav{background:var(--navy-2);border-top:1px solid rgba(255,255,255,.08);}
+.catnav .container{display:flex;gap:20px;overflow-x:auto;padding:9px 22px;}
+.catnav button{color:#CBD4E8;font-size:13px;white-space:nowrap;padding:4px 2px;border-bottom:2px solid transparent;}
+.catnav button.active,.catnav button:hover{color:#fff;border-color:var(--gold);}
+.hero{background:radial-gradient(1200px 400px at 15% -10%, rgba(201,154,46,.18), transparent),var(--bg-alt);border-bottom:1px solid var(--line);}
+.hero .container{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;padding:46px 22px;align-items:center;}
+.hero h1{font-size:34px;font-weight:900;line-height:1.35;color:var(--navy);}
+.hero h1 em{font-style:normal;color:var(--alibaba-orange);}
+.hero p{color:var(--muted);font-size:15px;margin-top:12px;max-width:480px;}
+.hero .hero-ctas{display:flex;gap:12px;margin-top:22px;}
+.btn{padding:12px 22px;border-radius:9px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:transform .12s ease;}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:var(--terracotta);color:#fff;}
+.btn-primary:hover{background:#9c3717;}
+.btn-alibaba{background:var(--alibaba-orange);color:#fff;}
+.btn-alibaba:hover{background:#e05b00;}
+.btn-outline{background:transparent;border:1.5px solid var(--navy);color:var(--navy);}
+.btn-outline:hover{background:var(--navy);color:#fff;}
+.btn-gold{background:var(--gold);color:var(--navy);}
+.btn-gold:hover{background:var(--gold-light);}
+.btn-green{background:var(--green);color:#fff;}
+.btn-green:hover{background:var(--green-light);}
+.btn-block{width:100%;justify-content:center;}
+.btn-sm{padding:8px 14px;font-size:12.5px;border-radius:7px;}
+.btn-ghost{background:var(--bg-alt);color:var(--navy);}
+.btn-ghost:hover{background:var(--line);}
+.btn[disabled]{opacity:.5;cursor:not-allowed;}
+.lantern{background:var(--paper);border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden;position:relative;}
+.lantern-top{padding:14px 18px;background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;}
+.lantern-top span{font-size:12px;color:var(--gold-light);font-weight:800;letter-spacing:.4px;}
+.lantern-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:52px;}
+.lantern-body{padding:16px 18px 20px;}
+.lantern-body h3{font-size:16.5px;margin-bottom:6px;}
+.lantern-price{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 4px;}
+.lantern-price .cur{font-size:21px;font-weight:900;color:var(--terracotta);}
+.lantern-price .lbl{font-size:11px;color:var(--muted);}
+.clock{display:flex;gap:8px;margin-top:10px;}
+.clock .cell{flex:1;background:var(--navy);color:var(--gold-light);border-radius:8px;text-align:center;padding:7px 4px;font-family:'Cairo';font-weight:800;font-size:16px;}
+.clock .cell small{display:block;font-size:9px;color:#9FB0D0;font-weight:400;margin-top:2px;}
+.section{padding:40px 0;}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;}
+.section-head h2{font-size:23px;color:var(--navy);}
+.section-head .eyebrow{color:var(--alibaba-orange);font-weight:800;font-size:12px;letter-spacing:.6px;margin-bottom:4px;display:block;}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px;}
+.chip{background:var(--paper);border:1px solid var(--line);padding:8px 15px;border-radius:999px;font-size:13px;display:flex;align-items:center;gap:6px;color:var(--text);}
+.chip.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.chip:hover:not(.active){border-color:var(--gold);}
+.layout-grid{display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:start;}
+.filters-panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:sticky;top:150px;}
+.filters-panel h4{font-size:14px;color:var(--navy);margin-bottom:14px;}
+.filter-group{margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line);}
+.filter-group:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.filter-group h5{font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:10px;}
+.range-inputs{display:flex;align-items:center;gap:6px;}
+.range-inputs input{width:100%;padding:8px;border:1.5px solid var(--line);border-radius:7px;font-size:12.5px;font-family:inherit;}
+.check-row{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px;cursor:pointer;}
+.check-row input{accent-color:var(--alibaba-orange);width:15px;height:15px;}
+.rating-opt{display:flex;align-items:center;gap:6px;font-size:13px;padding:6px 8px;border-radius:7px;margin-bottom:4px;}
+.rating-opt:hover{background:var(--bg-alt);}
+.rating-opt.active{background:var(--gold-light);}
+.stars{color:var(--gold);letter-spacing:1px;font-size:13px;white-space:nowrap;}
+.stars.lg{font-size:18px;}
+.sort-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+.sort-bar .count{color:var(--muted);font-size:13px;}
+.sort-bar select{padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;font-family:inherit;font-size:13px;background:#fff;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s ease,transform .15s ease;position:relative;}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-3px);}
+.card-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;}
+.tag{position:absolute;top:9px;right:9px;font-size:10px;font-weight:800;padding:4px 8px;border-radius:6px;color:#fff;}
+.tag.auction{background:var(--terracotta);}
+.tag.fixed{background:var(--green);}
+.tag.wholesale{background:var(--alibaba-orange);}
+.ribbon{position:absolute;top:9px;left:9px;background:var(--gold);color:var(--navy);font-size:9.5px;font-weight:800;padding:4px 8px;border-radius:6px;}
+.fav-btn{position:absolute;bottom:9px;left:9px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+.fav-btn.active{color:var(--terracotta);}
+.card-body{padding:13px;display:flex;flex-direction:column;gap:5px;flex:1;}
+.card-body h4{font-size:14px;font-weight:700;line-height:1.4;min-height:38px;}
+.seller{font-size:11px;color:var(--muted);}
+.cond-tag{display:inline-block;font-size:10px;background:var(--bg-alt);color:var(--muted);padding:2px 7px;border-radius:5px;margin-top:2px;width:fit-content;}
+.badge-verified{background:#EBF5FF;color:#0066CC;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:4px;display:inline-block;}
+.badge-assurance{background:#E6F4EA;color:#137333;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:4px;display:inline-block;}
+.rating-line{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);}
+.price-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;}
+.price-row .amount{font-size:17px;font-weight:900;color:var(--navy);}
+.price-row .orig{font-size:11.5px;color:var(--muted);text-decoration:line-through;margin-inline-start:6px;}
+.discount-badge{display:inline-block;background:#FCE9E2;color:var(--terracotta);font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:5px;}
+.ship-tag{font-size:10.5px;color:var(--green);font-weight:700;}
+.mini-timer{font-size:11px;color:var(--terracotta);font-weight:700;margin-top:2px;}
+.card-actions{display:flex;gap:7px;margin-top:9px;}
+.card-actions .btn{flex:1;justify-content:center;padding:8px 6px;font-size:12px;}
+.loadmore-wrap{display:flex;justify-content:center;margin-top:26px;}
+.overlay{position:fixed;inset:0;background:rgba(19,15,7,.55);display:none;align-items:center;justify-content:center;z-index:200;padding:20px;}
+.overlay.open{display:flex;}
+.modal{background:var(--paper);border-radius:16px;max-width:640px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.35);}
+.modal-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--paper);z-index:5;}
+.modal-head h3{font-size:17px;color:var(--navy);}
+.modal-close{font-size:20px;color:var(--muted);padding:4px 8px;}
+.modal-close:hover{color:var(--terracotta);}
+.modal-body{padding:18px 20px 22px;}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--navy);}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;font-family:inherit;font-size:13.5px;background:#fff;color:var(--text);outline:none;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);}
+.field textarea{resize:vertical;min-height:75px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;}
+.swatch{width:36px;height:36px;border-radius:8px;font-size:18px;display:flex;align-items:center;justify-content:center;border:2px solid transparent;}
+.swatch.active{border-color:var(--navy);}
+.gallery-main{height:190px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:70px;margin-bottom:10px;}
+.gallery-thumbs{display:flex;gap:8px;margin-bottom:14px;}
+.thumb{width:52px;height:52px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid var(--line);}
+.thumb.active{border-color:var(--gold);}
+.detail-price{display:flex;justify-content:space-between;align-items:center;background:var(--bg-alt);padding:13px;border-radius:10px;margin:12px 0;}
+.detail-price .amount{font-size:22px;font-weight:900;color:var(--terracotta);}
+.bulk-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12px;}
+.bulk-table th, .bulk-table td{border:1px solid var(--line);padding:6px 10px;text-align:center;}
+.bulk-table th{background:var(--bg-alt);color:var(--navy);font-weight:800;}
+.bid-history{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;}
+.bid-history .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:5px 0;}
+.tabs{display:flex;gap:4px;margin-bottom:14px;background:var(--bg-alt);padding:4px;border-radius:9px;}
+.tabs button{flex:1;padding:9px;border-radius:7px;font-size:13px;font-weight:700;color:var(--muted);}
+.tabs button.active{background:var(--navy);color:#fff;}
+.tabpane{display:none;}
+.tabpane.active{display:block;}
+.review-item{border-bottom:1px solid var(--line);padding:10px 0;}
+.review-item .rh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+.review-item .author{font-weight:800;font-size:12.5px;color:var(--navy);}
+.review-item p{font-size:12.5px;color:var(--muted);margin:4px 0 0;}
+.star-pick{display:flex;gap:6px;font-size:24px;cursor:pointer;margin-bottom:10px;}
+.star-pick span{color:var(--line);}
+.star-pick span.on{color:var(--gold);}
+.related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px;}
+.mini-card{background:var(--bg-alt);border-radius:10px;padding:8px;text-align:center;font-size:11px;cursor:pointer;}
+.mini-card .mi{font-size:26px;margin-bottom:4px;}
+.mini-card:hover{background:var(--line);}
+.qty-select{display:flex;align-items:center;gap:10px;margin:10px 0;}
+.qty-select button{width:30px;height:30px;border-radius:7px;background:var(--bg-alt);font-weight:800;}
+.drawer-overlay{position:fixed;inset:0;background:rgba(19,15,7,.5);display:none;z-index:200;}
+.drawer-overlay.open{display:block;}
+.drawer{position:fixed;top:0;left:0;height:100%;width:380px;max-width:92vw;background:var(--paper);transform:translateX(-100%);transition:transform .25s ease;z-index:201;display:flex;flex-direction:column;box-shadow:8px 0 30px rgba(0,0,0,.25);}
+.drawer.open{transform:translateX(0);}
+.drawer-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;}
+.drawer-items{flex:1;overflow-y:auto;padding:14px 18px;}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);}
+.cart-item .ci-img{width:54px;height:54px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:25px;flex-shrink:0;}
+.cart-item .ci-info{flex:1;}
+.cart-item h5{font-size:13px;margin-bottom:4px;}
+.qty-ctrl{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.qty-ctrl button{width:24px;height:24px;border-radius:6px;background:var(--bg-alt);font-weight:800;}
+.remove-x{color:var(--terracotta);font-size:11.5px;margin-top:4px;}
+.drawer-foot{padding:16px 20px;border-top:1px solid var(--line);}
+.foot-row{display:flex;justify-content:space-between;margin-bottom:10px;font-size:14px;font-weight:800;color:var(--navy);}
+.empty-state{padding:36px 20px;text-align:center;color:var(--muted);font-size:13px;}
+.empty-state .ic{font-size:38px;margin-bottom:10px;}
+.order-card{background:var(--bg-alt);border-radius:10px;padding:14px;margin-bottom:12px;}
+.order-card .oh{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:8px;}
+.order-card .items{font-size:11.5px;color:var(--muted);margin-bottom:10px;}
+.order-steps{display:flex;align-items:center;gap:4px;margin-top:8px;}
+.order-steps .step{flex:1;height:5px;border-radius:3px;background:var(--line);}
+.order-steps .step.done{background:var(--green);}
+.status-label{font-size:11px;font-weight:800;color:var(--green);margin-top:6px;}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:13px 22px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .25s ease;z-index:300;display:flex;align-items:center;gap:8px;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+footer{background:var(--navy);color:#B9C2D6;margin-top:36px;}
+footer .container{padding:36px 22px 24px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:26px;}
+footer h5{color:#fff;font-size:13.5px;margin-bottom:12px;}
+footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:12px;}
+footer p{font-size:12px;max-width:280px;}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);text-align:center;padding:15px 0;font-size:11px;color:#8090AC;}
+.note{background:#FFF6E4;border:1px solid var(--gold-light);color:#6B520B;font-size:12px;padding:10px 14px;border-radius:9px;margin-bottom:18px;display:flex;gap:8px;align-items:flex-start;}
+@media (max-width:900px){
+  .layout-grid{grid-template-columns:1fr;}
+  .filters-panel{position:static;}
+  .hero .container{grid-template-columns:1fr;}
+  .header-row{flex-wrap:wrap;}
+  .searchbar{order:3;width:100%;}
+  footer .container{grid-template-columns:1fr 1fr;}
+  .related-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:520px){
+  .logo span.wordmark{display:none;}
+  .header-actions{gap:8px;}
+  footer .container{grid-template-columns:1fr;}
+}
+</style>
 </head>
 <body>
-
-    <div class="utility-bar">
-        <span>🚀 نظام GlobalX Omniverse الفائق | تجميع سيولة وقدرات أضخم 5 منصات عالمية (Amazon, eBay, Alibaba, AliExpress, Temu)</span>
-        <span>⚡ تشفير أمني فائق الأبعاد Quantum SSL 1024-bit</span>
+<div class="topstrip">
+  <div class="container">
+    <span>🌍 مزادات eBay الحية + صفقات Amazon الفورية + أسعار الجملة العالمية من Alibaba</span>
+    <div class="strip-links">
+      <a href="#" onclick="openModal('rfqModal');return false;">طلب عرض سعر (RFQ)</a>
+      <a href="#" onclick="return false;">تتبع الشحنة</a>
+      <a href="#" onclick="return false;">AR / EN</a>
     </div>
+  </div>
+</div>
 
-    <header>
-        <div class="logo" onclick="switchView('home')">GlobalX OMNIVERSE</div>
-        <div class="search-container">
-            <span class="search-icon">🔍</span>
-            <input type="text" id="searchInput" placeholder="ابحث في الكتالوج الكوني الموحد لجميع المنصات..." oninput="filterProducts()">
+<header class="main">
+  <div class="container header-row">
+    <div class="logo">
+      <div class="mark">🌐</div>
+      <div><div>سوق الدنيا العالمي</div><small class="wordmark">أمازون • إيباي • علي بابا في منصة واحدة</small></div>
+    </div>
+    <div class="searchbar">
+      <select id="searchCategory"></select>
+      <input id="searchInput" type="text" placeholder="ابحث عن منتج، مصنع، ماركة، أو فئة...">
+      <button onclick="performSearch()"><span>🔍</span> بحث</button>
+    </div>
+    <div class="header-actions">
+      <div style="position:relative;">
+        <button class="head-btn" onclick="toggleDropdown('notifPanel')">
+          <span class="ic">🔔</span><span class="badge" id="notifBadge">3</span>
+        </button>
+        <div class="dropdown-panel" id="notifPanel">
+          <div class="dropdown-head">الإشعارات والتنبيهات</div>
+          <div class="dropdown-body" id="notifList"></div>
         </div>
-        <div class="header-controls">
-            <select id="currencySelector" class="currency-select" onchange="changeCurrency()">
-                <option value="JOD" selected>دينار أردني (JOD)</option>
-                <option value="USD">دولار أمريكي (USD)</option>
-                <option value="EUR">يورو أوروبي (EUR)</option>
-                <option value="SAR">ريال سعودي (SAR)</option>
+      </div>
+      <div style="position:relative;">
+        <button class="head-btn" onclick="openWishlist()">
+          <span class="ic">❤️</span>المفضلة<span class="badge" id="wishBadge">0</span>
+        </button>
+      </div>
+      <button class="head-btn" onclick="openOrders()">
+        <span class="ic">📦</span>طلباتي
+      </button>
+      <button class="head-btn" id="userBtn" onclick="openModal('loginModal')">
+        <span class="ic">👤</span><span id="userLabel">دخول</span>
+      </button>
+      <button class="head-btn" onclick="openModal('sellModal')">
+        <span class="ic">🏷️</span>بيع/مصنع
+      </button>
+      <button class="head-btn" onclick="openCart()">
+        <span class="ic">🛒</span>السلة<span class="badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+  <nav class="catnav"><div class="container" id="catNavInner"></div></nav>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <h1>مزادات حيّة، شحن فوري،<br>وأسعار جملة <em>من صانعي العالم.</em></h1>
+      <p>اجمع بين متعة المزايدة الفورية (طراز إيباي)، سرعة التوصيل وعروض التجزئة الكبرى (طراز أمازون)، والشراء بالجملة المباشرة من المصانع بأسعار منافسة (طراز علي بابا).</p>
+      <div class="hero-ctas">
+        <button class="btn btn-alibaba" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'})">تصفح الكل</button>
+        <button class="btn btn-outline" onclick="openModal('rfqModal')">اطلب عرض سعر خاص (RFQ)</button>
+      </div>
+    </div>
+    <div class="lantern" id="featuredLantern"></div>
+  </div>
+</section>
+
+<main class="container">
+  <section class="section" id="listings">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">سوق المعروضات العالمي</span>
+        <h2 id="resultsTitle">جميع المنتجات</h2>
+      </div>
+    </div>
+    <div class="chips" id="chipsRow"></div>
+    <div class="note">🛡️ نظام متكامل يدعم المزادات الفورية، الشراء السريع، وطلبات الجملة (MOQ) مع ضمان التجارة العالمي.</div>
+    <div class="layout-grid">
+      <aside class="filters-panel">
+        <h4>🔧 تصفية النتائج المتقدمة</h4>
+        <div class="filter-group">
+          <h5>نطاق السعر ($)</h5>
+          <div class="range-inputs">
+            <input type="number" id="f_minPrice" placeholder="من">
+            <span>—</span>
+            <input type="number" id="f_maxPrice" placeholder="إلى">
+          </div>
+          <button class="btn btn-ghost btn-sm btn-block" style="margin-top:8px;" onclick="applyFilters()">تطبيق</button>
+        </div>
+        <div class="filter-group">
+          <h5>نموذج التجارة</h5>
+          <label class="check-row"><input type="checkbox" id="f_type_auction" checked onchange="applyFilters()"> 🏺 مزاد حي (eBay)</label>
+          <label class="check-row"><input type="checkbox" id="f_type_fixed" checked onchange="applyFilters()"> ⚡ شراء فوري (Amazon)</label>
+          <label class="check-row"><input type="checkbox" id="f_type_wholesale" checked onchange="applyFilters()"> 🏭 جملة ومصانع (Alibaba)</label>
+        </div>
+        <div class="filter-group">
+          <h5>الحالة</h5>
+          <label class="check-row"><input type="checkbox" id="f_cond_new" checked onchange="applyFilters()"> جديد / مصنع</label>
+          <label class="check-row"><input type="checkbox" id="f_cond_used" checked onchange="applyFilters()"> مستعمل / عتيق</label>
+        </div>
+        <div class="filter-group">
+          <h5>التقييم</h5>
+          <div id="ratingOptions"></div>
+        </div>
+        <div class="filter-group">
+          <button class="btn btn-outline btn-sm btn-block" onclick="resetFilters()">↺ إعادة تعيين الفلاتر</button>
+        </div>
+      </aside>
+      <div>
+        <div class="sort-bar">
+          <span class="count" id="resultsCount"></span>
+          <select id="sortSelect" onchange="applyFilters()">
+            <option value="newest">الأحدث</option>
+            <option value="price_asc">السعر: من الأقل للأعلى</option>
+            <option value="price_desc">السعر: من الأعلى للأقل</option>
+            <option value="rating">الأعلى تقييمًا</option>
+            <option value="popular">الأكثر طلبًا</option>
+          </select>
+        </div>
+        <div class="grid" id="productGrid"></div>
+        <div class="loadmore-wrap" id="loadMoreWrap"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div>
+      <h5>🌐 سوق الدنيا العالمي</h5>
+      <p>المنصة الهجينة الأولى عالمياً التي تدمج قوة المزادات (إيباي)، وسرعة التجزئة (أمازون)، وعمالقة التوريد بالجملة (علي بابا).</p>
+    </div>
+    <div><h5>عن المنصة</h5><ul><li><a href="#">من نحن</a></li><li><a href="#">ضمان التجارة</a></li><li><a href="#">الأمان والثقة</a></li></ul></div>
+    <div><h5>للبائعين والمصانع</h5><ul><li><a href="#" onclick="openModal('sellModal');return false;">سجل كمصنع / بائع</a></li><li><a href="#">برنامج الموردين المعتمدين</a></li><li><a href="#">رسوم الشحن</a></li></ul></div>
+    <div><h5>الدعم والمساعدة</h5><ul><li><a href="#" onclick="openModal('rfqModal');return false;">طلب عرض سعر RFQ</a></li><li><a href="#">سياسة الإرجاع وحماية المشتري</a></li><li><a href="#">اتصل بنا</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">© 2026 سوق الدنيا العالمي — جميع الحقوق محفوظة.</div>
+</footer>
+
+<!-- Modals & Drawers -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeAllDrawers()"></div>
+
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head"><h3 style="font-family:'Cairo';font-size:16.5px;">سلة التسوق والمشتريات</h3><button class="modal-close" style="color:#fff" onclick="closeAllDrawers()">✕</button></div>
+  <div class="drawer-items" id="cartItems"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</div>
+
+<div class="drawer" id="wishDrawer">
+  <div class="drawer-head"><h3 style="font-family:'Cairo';font-size:16.5px;">قائمة المفضلة</h3><button class="modal-close" style="color:#fff" onclick="closeAllDrawers()">✕</button></div>
+  <div class="drawer-items" id="wishItems"></div>
+</div>
+
+<div class="overlay" id="detailModal">
+  <div class="modal">
+    <div class="modal-head"><h3>تفاصيل المنتج</h3><button class="modal-close" onclick="closeModal('detailModal')">✕</button></div>
+    <div class="modal-body" id="detailBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="ordersModal">
+  <div class="modal">
+    <div class="modal-head"><h3>طلباتي ومشترياتي</h3><button class="modal-close" onclick="closeModal('ordersModal')">✕</button></div>
+    <div class="modal-body" id="ordersBody"></div>
+  </div>
+</div>
+
+<!-- RFQ Modal (Alibaba Style) -->
+<div class="overlay" id="rfqModal">
+  <div class="modal" style="max-width:540px;">
+    <div class="modal-head"><h3>📋 اطلب عرض سعر (RFQ) من المصانع</h3><button class="modal-close" onclick="closeModal('rfqModal')">✕</button></div>
+    <div class="modal-body">
+      <form onsubmit="return submitRFQ(event)">
+        <div class="field"><label>ما هي المنتجات أو البضائع التي تبحث عنها بكميات؟</label><input required id="rfq_item" type="text" placeholder="مثال: 500 قطعة سماعات لاسلكية بشعار مخصص"></div>
+        <div class="row2">
+          <div class="field"><label>الكمية المطلوبة (قطعة)</label><input required id="rfq_qty" type="number" min="1" placeholder="100"></div>
+          <div class="field"><label>الميزانية التقديرية للقطعة ($)</label><input id="rfq_budget" type="number" placeholder="25"></div>
+        </div>
+        <div class="field"><label>مواصفات إضافية وشروط الشحن</label><textarea id="rfq_notes" placeholder="اكتب تفاصيل التخصيص، ميناء الوصول المطلوب، أو أي متطلبات خاصة..."></textarea></div>
+        <button type="submit" class="btn btn-alibaba btn-block">إرسال الطلب إلى آلاف المصانع</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Sell / Manufacturer Modal -->
+<div class="overlay" id="sellModal">
+  <div class="modal">
+    <div class="modal-head"><h3>🏷️ أضف منتجًا أو سجل كمصنع</h3><button class="modal-close" onclick="closeModal('sellModal')">✕</button></div>
+    <div class="modal-body">
+      <form id="sellForm" onsubmit="return submitListing(event)">
+        <div class="field"><label>عنوان المنتج / اسم خط الإنتاج</label><input required id="sf_title" type="text" placeholder="مثال: ألواح طاقة شمسية عالية Eff"></div>
+        <div class="row2">
+          <div class="field"><label>الفئة</label><select id="sf_category"></select></div>
+          <div class="field"><label>نموذج البيع</label>
+            <select id="sf_type" onchange="toggleSellType()">
+              <option value="auction">مزاد حي (eBay)</option>
+              <option value="fixed">شراء فوري (Amazon)</option>
+              <option value="wholesale">جملة ومصانع (Alibaba - MOQ)</option>
             </select>
-            <div class="nav-actions">
-                <button class="icon-btn" onclick="switchView('sellerHub')">🛠️ غرفة تحكم التاجر الخارقة</button>
-                <button class="icon-btn" onclick="openTrackingModal()">🛰️ خريطة التتبع الفضائي</button>
-                <button class="icon-btn" onclick="openCartModal()">
-                    🛒 السلة الكونّية <span id="cartCount" style="background:var(--primary); color:#fff; padding:0.1rem 0.5rem; border-radius:50%; font-size:0.75rem;">0</span>
-                </button>
-            </div>
+          </div>
         </div>
-    </header>
-
-    <!-- Home View -->
-    <div id="homeView" class="view-section active">
-        <div class="main-container">
-            <aside class="filters-sidebar">
-                <div class="filter-group">
-                    <h3>المنصات العملاقة المدمجة</h3>
-                    <label><input type="radio" name="platform" value="all" checked onchange="filterProducts()"> كافة المنصات مجتمعة</label>
-                    <label><input type="radio" name="platform" value="amazon" onchange="filterProducts()"> Amazon Prime (شحن فائق)</label>
-                    <label><input type="radio" name="platform" value="ebay" onchange="filterProducts()"> eBay (مزادات حية عالمية)</label>
-                    <label><input type="radio" name="platform" value="alibaba" onchange="filterProducts()"> Alibaba (جملة المصانع OEM)</label>
-                    <label><input type="radio" name="platform" value="aliexpress" onchange="filterProducts()"> AliExpress (تجزئة اقتصادية)</label>
-                    <label><input type="radio" name="platform" value="temu" onchange="filterProducts()"> Temu (عروض مباشرة وسوبر)</label>
-                </div>
-                <div class="filter-group">
-                    <h3>التصنيفات الرئيسية</h3>
-                    <label><input type="radio" name="category" value="all" checked onchange="filterProducts()"> كافة التصنيفات</label>
-                    <label><input type="radio" name="category" value="إلكترونيات" onchange="filterProducts()"> إلكترونيات وتقنية ذكية</label>
-                    <label><input type="radio" name="category" value="أزياء" onchange="filterProducts()"> أزياء وموضة عالمية</label>
-                    <label><input type="radio" name="category" value="منزل" onchange="filterProducts()"> معدات وتجهيزات منزلية</label>
-                </div>
-                <div class="filter-group">
-                    <h3>فلترة نطاق السعر</h3>
-                    <label><input type="radio" name="pricerange" value="all" checked onchange="filterProducts()"> كل الأسعار</label>
-                    <label><input type="radio" name="pricerange" value="low" onchange="filterProducts()"> أقل من 100 دينار</label>
-                    <label><input type="radio" name="pricerange" value="high" onchange="filterProducts()"> أكثر من 100 دينار</label>
-                </div>
-            </aside>
-            <main>
-                <div class="ai-banner">
-                    <div>
-                        <h4 style="color: #38bdf8; font-size: 1.1rem; margin-bottom: 0.2rem;">✨ نظام المساعد الذكي الخارق (Neural AI Co-Pilot)</h4>
-                        <p style="font-size: 0.85rem; color: var(--text-muted);">يقوم النظام بتحليل أسعار أضخم الأسواق لحظياً لضمان توفير أقل سعر وأعلى عائد للمشتري والتاجر.</p>
-                    </div>
-                    <button class="btn-action" onclick="triggerAIOptimizer()">تحسين الأسعار تلقائياً بالذكاء الاصطناعي</button>
-                </div>
-                <div class="products-grid" id="productsGrid"></div>
-            </main>
+        <div class="row2">
+          <div class="field"><label id="sf_priceLabel">سعر بدء المزاد ($)</label><input required id="sf_price" type="number" min="1" placeholder="0.00"></div>
+          <div class="field" id="sf_durationField"><label>مدة المزاد</label><select id="sf_duration"><option value="1">ساعة واحدة</option><option value="24">يوم واحد</option><option value="72">3 أيام</option></select></div>
         </div>
+        <div class="row2" id="wholesaleFields" style="display:none;">
+          <div class="field"><label>الحد الأدنى للطلب (MOQ)</label><input id="sf_moq" type="number" value="10" min="1"></div>
+          <div class="field"><label>سعر الجملة للكميات ($)</label><input id="sf_bulkPrice" type="number" value="45"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>الحالة</label><select id="sf_condition"><option value="جديد">جديد / مصنع</option><option value="مستعمل">مستعمل / عتيق</option></select></div>
+          <div class="field"><label>الشحن والتجارة</label><select id="sf_shipping"><option value="1">شحن مجاني + ضمان تجارة</option><option value="0">شحن دولي مدفوع</option></select></div>
+        </div>
+        <div class="field"><label>الوصف التفصيلي</label><textarea id="sf_desc" placeholder="اكتب المواصفات والمميزات..."></textarea></div>
+        <div class="field"><label>اختر أيقونة المنتج</label><div class="swatches" id="sf_icons"></div></div>
+        <button type="submit" class="btn btn-alibaba btn-block">نشر على المنصة العالمية</button>
+      </form>
     </div>
+  </div>
+</div>
 
-    <!-- Details View -->
-    <div id="detailsView" class="view-section">
-        <div class="main-container" style="display: block; max-width: 1050px;">
-            <button class="back-btn" onclick="switchView('home')">← العودة إلى قائمة المنتجات الكونية</button>
-            <div class="details-container" id="productDetailsContent"></div>
-        </div>
+<!-- Login Modal -->
+<div class="overlay" id="loginModal">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-head"><h3 id="loginTitle">تسجيل الدخول الموحد</h3><button class="modal-close" onclick="closeModal('loginModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="tabs"><button class="active" id="tabLogin" onclick="switchAuthTab('login')">تسجيل الدخول</button><button id="tabSignup" onclick="switchAuthTab('signup')">حساب جديد</button></div>
+      <form onsubmit="return doLogin(event)">
+        <div class="field" id="nameField" style="display:none;"><label>الاسم الكامل / اسم الشركة</label><input type="text" id="auth_name" placeholder="شركتك أو اسمك"></div>
+        <div class="field"><label>البريد الإلكتروني</label><input required type="email" id="auth_email" placeholder="you@example.com"></div>
+        <div class="field"><label>كلمة المرور</label><input required type="password" id="auth_pass" placeholder="••••••••"></div>
+        <button type="submit" class="btn btn-alibaba btn-block" id="authSubmitBtn">دخول</button>
+      </form>
     </div>
+  </div>
+</div>
 
-    <!-- Seller Hub View -->
-    <div id="sellerHubView" class="view-section">
-        <div class="dashboard-container">
-            <button class="back-btn" onclick="switchView('home')">← العودة إلى واجهة المتجر الرئيسية</button>
-            
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <h4>إجمالي أرباح ومبيعات المنصة</h4>
-                    <div class="value" id="totalRevenueStat">0.00 د.أ</div>
-                </div>
-                <div class="stat-card">
-                    <h4>الطلبات والعمليات النشطة</h4>
-                    <div class="value" id="activeOrdersStat">5 طلبات كونية</div>
-                </div>
-                <div class="stat-card">
-                    <h4>المنتجات المسجلة في المخزن</h4>
-                    <div class="value" id="totalProductsStat">8 منتجات</div>
-                </div>
-            </div>
+<div class="toast" id="toast"></div>
 
-            <!-- إضافة منتج جديد -->
-            <div class="dashboard-section">
-                <h3>➕ إضافة منتج عابر للحدود للمخزن الموحد</h3>
-                <div class="interactive-box" style="margin-top:0;">
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                        <div>
-                            <label>اسم المنتج:</label>
-                            <input type="text" id="newProdTitle" placeholder="أدخل اسم المنتج الخارق...">
-                        </div>
-                        <div>
-                            <label>السعر (بالدينار الأردني):</label>
-                            <input type="number" id="newProdPrice" placeholder="0.00">
-                        </div>
-                        <div>
-                            <label>المنصة المرتبطة:</label>
-                            <select id="newProdPlatform">
-                                <option value="amazon">Amazon Prime</option>
-                                <option value="ebay">eBay</option>
-                                <option value="alibaba">Alibaba</option>
-                                <option value="aliexpress">AliExpress</option>
-                                <option value="temu">Temu</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label>التصنيف:</label>
-                            <select id="newProdCategory">
-                                <option value="إلكترونيات">إلكترونيات</option>
-                                <option value="أزياء">أزياء</option>
-                                <option value="منزل">منزل</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div style="margin-top: 1rem;">
-                        <label>وصف المنتج:</label>
-                        <textarea id="newProdDesc" rows="3" placeholder="مواصفات وتفاصيل المنتج..."></textarea>
-                    </div>
-                    <button class="btn-action" style="margin-top: 1rem;" onclick="addNewProductFromHub()">إطلاق المنتج في كافة المنصات فوراً</button>
-                </div>
-            </div>
+<script>
+/* ================= سوق الدنيا العالمي — محرك المنصة الشامل ================= */
+const CATEGORIES = [
+  {id:'all', name:'الكل', icon:'🌐'},
+  {id:'electronics', name:'إلكترونيات وتقنية', icon:'💻'},
+  {id:'fashion', name:'أزياء وملابس', icon:'👗'},
+  {id:'home', name:'المنزل والمطبخ', icon:'🏡'},
+  {id:'watches', name:'ساعات ومجوهرات', icon:'⌚'},
+  {id:'collectibles', name:'مقتنيات نادرة', icon:'🏺'},
+  {id:'machinery', name:'معدات ومصانع', icon:'🏭'},
+  {id:'cars', name:'سيارات وقطع غيار', icon:'🚗'},
+  {id:'books', name:'كتب وفنون', icon:'📚'},
+];
+const ICON_CHOICES = ['📦','💻','👗','🏡','⌚','🏺','🏭','🚗','📚','🎮','📷','🎸','💍','🖼️','⚡'];
 
-            <!-- إدارة المخزون النشط -->
-            <div class="dashboard-section">
-                <h3>📦 المخزون الكوني المشترك للتاجر</h3>
-                <div style="overflow-x: auto;">
-                    <table class="data-table" id="sellerInventoryTable">
-                        <thead>
-                            <tr>
-                                <th>معرف السجل</th>
-                                <th>اسم المنتج</th>
-                                <th>المنصة الأم</th>
-                                <th>السعر الأساسي</th>
-                                <th>الإجراء</th>
-                            </tr>
-                        </thead>
-                        <tbody></tbody>
-                    </table>
-                </div>
-            </div>
+function catName(id){
+  return (CATEGORIES.find(c=>c.id===id)||{}).name || id;
+}
+
+let products = [
+  {
+    id:1, title:'ساعة جيب ذهبية عتيقة — طراز 1920 (مزاد إيباي)', category:'watches', type:'auction', condition:'مستعمل', freeShipping:true, bestseller:false, isVerified:false, tradeAssurance:false,
+    currentBid:340, startBid:150, minIncrement:10, buyNowPrice:600, bids:14, seller:'Antique_House', sellerRating:4.9, icon:'⌚',
+    images:['⌚','🕰️','📿'], endTime: Date.now()+1000*60*38, desc:'ساعة جيب أوروبية أصلية من عشرينيات القرن الماضي، حالة ممتازة مع علبتها.',
+    history:[{bidder:'K***a',amount:340},{bidder:'M***o',amount:320},{bidder:'S***d',amount:300}], rating:4.7,
+    reviewsList:[{author:'فيصل',rating:5,comment:'قطعة نادرة وبحالة رائعة كما وُصفت.'},{author:'ليلى',rating:4.5,comment:'الشحن كان سريعًا والتغليف ممتاز.'}]
+  },
+  {
+    id:2, title:'حاسوب محمول Pro 16 بوصة — إصدار 2026 (صفقة أمازون)', category:'electronics', type:'fixed', condition:'جديد', freeShipping:true, bestseller:true, isVerified:true, tradeAssurance:true,
+    price:1899, originalPrice:2199, stock:6, seller:'TechGlobal Prime', sellerRating:4.8, icon:'💻',
+    images:['💻','⌨️','🖥️'], sold:212, desc:'معالج جيل جديد، ذاكرة 32GB، تخزين 1TB SSD، شاشة عالية الدقة مع ضمان سنة.', rating:4.8,
+    reviewsList:[{author:'عمر',rating:5,comment:'أداء ممتاز وسرعة تشغيل عالية جدًا.'},{author:'سارة',rating:4.5,comment:'بطارية تدوم طويلًا، أنصح به.'}]
+  },
+  {
+    id:3, title:'سماعات لاسلكية عازلة للضوضاء — توريد جملة (علي بابا)', category:'electronics', type:'wholesale', condition:'جديد', freeShipping:false, bestseller:true, isVerified:true, tradeAssurance:true,
+    price:22, bulkPrice:16.5, moq:50, stock:5000, seller:'Shenzhen Audio Tech Co.', sellerRating:4.9, icon:'🎧',
+    images:['🎧','🔊','🎵'], sold:1840, desc:'سماعات بلوتوث مخصصة للشركات، عزل نشط، إمكانية طباعة شعارك الخاص على الكمية.', rating:4.8,
+    reviewsList:[{author:'مؤسسة التقنية الحديثة',rating:5,comment:'جودة تصنيع مذهلة وتغليف احترافي للكميات.'}]
+  },
+  {
+    id:4, title:'طقم أواني طبخ ستانلس ستيل (12 قطعة)', category:'home', type:'fixed', condition:'جديد', freeShipping:true, bestseller:true, isVerified:true, tradeAssurance:true,
+    price:129, originalPrice:169, stock:40, seller:'HomeCraft Direct', sellerRating:4.6, icon:'🍳',
+    images:['🍳','🥘','🍽️'], sold:530, desc:'مقاوم للصدأ، متوافق مع جميع أنواع المواقد بما فيها الإندكشن.', rating:4.6,
+    reviewsList:[{author:'هند',rating:5,comment:'جودة ممتازة بسعر مناسب جدًا.'}]
+  },
+  {
+    id:5, title:'خط إنتاج تعبئة زجاجات مصغر — تصنيع مباشر', category:'machinery', type:'wholesale', condition:'جديد', freeShipping:false, bestseller:false, isVerified:true, tradeAssurance:true,
+    price:4500, bulkPrice:3800, moq:1, stock:15, seller:'Global Industrial Machinery', sellerRating:5.0, icon:'🏭',
+    images:['🏭','⚙️','🛠️'], sold:34, desc:'آلة أوتوماتيكية بالكامل لتعبئة السوائل، ضمان سنتين مع دعم فني هندسي.', rating:5.0,
+    reviewsList:[{author:'شركة النور للصناعة',rating:5,comment:'معدات ممتازة والتوصيل والتركيب كان سلساً.'}]
+  },
+  {
+    id:6, title:'لوحة زيتية أصلية — منظر طبيعي (قرن 19)', category:'collectibles', type:'auction', condition:'مستعمل', freeShipping:false, bestseller:false, isVerified:false, tradeAssurance:false,
+    currentBid:960, startBid:400, minIncrement:20, buyNowPrice:1500, bids:21, seller:'Vintage_Gallery', sellerRating:4.9, icon:'🖼️',
+    images:['🖼️','🎨','🖌️'], endTime: Date.now()+1000*60*12, desc:'لوحة زيتية أصلية موقعة، مؤطرة بإطار خشبي عتيق.', history:[{bidder:'A***f',amount:960},{bidder:'N***h',amount:900}], rating:4.9,
+    reviewsList:[{author:'داليا',rating:5,comment:'قطعة فنية استثنائية، تفوق التوقعات.'}]
+  }
+];
+
+let nextId = 7;
+let cart = [];
+let wishlist = new Set();
+let orders = [];
+let user = null;
+let activeCategory = 'all';
+let searchQuery = '';
+let authMode = 'login';
+let sellIcon = '📦';
+let filterMinRating = 0;
+let visibleCount = 8;
+const PAGE_SIZE = 8;
+
+const NOTIFS = [
+  {ic:'⏰', t:'تنتهي مزايدتك على "ساعة جيب ذهبية" خلال 12 دقيقة!', time:'قبل قليل'},
+  {ic:'🏭', t:'تم تأكيد طلب الجملة #8821 بنجاح من المورد المعتمد.', time:'منذ ساعة'},
+  {ic:'📦', t:'تم شحن طلبك رقم #1042 عبر الشحن السريع الدولي.', time:'منذ ساعتين'},
+];
+
+/* ---------- Utility ---------- */
+function starsHtml(rating, size){
+  rating = rating || 0;
+  const full = Math.round(rating);
+  let s = '';
+  for(let i=0;i<5;i++) s += i<full ? '★' : '☆';
+  return `<span class="stars ${size==='lg'?'lg':''}">${s}</span>`;
+}
+
+function avgRating(p){
+  if(p.reviewsList && p.reviewsList.length){
+    const sum = p.reviewsList.reduce((a,r)=>a+r.rating,0);
+    return sum / p.reviewsList.length;
+  }
+  return p.rating || 0;
+}
+
+function colorFor(seed){
+  const palette = ['#F0E4C8','#E6D9C3','#DCE6D9','#E9D9E0','#D9E3E9','#F1DCC9','#E2E0D2'];
+  return palette[seed % palette.length];
+}
+
+function timeParts(ms){
+  if(ms<=0) return {h:0,m:0,s:0,ended:true};
+  const s = Math.floor(ms/1000);
+  return {h:Math.floor(s/3600), m:Math.floor((s%3600)/60), s:s%60, ended:false};
+}
+
+function pad(n){return String(n).padStart(2,'0');}
+
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* ---------- Category / chips / nav ---------- */
+function renderCategoryUI(){
+  document.getElementById('catNavInner').innerHTML = CATEGORIES.map(c=>
+    `<button class="${c.id===activeCategory?'active':''}" onclick="setCategory('${c.id}')">${c.icon} ${c.name}</button>`
+  ).join('');
+  document.getElementById('chipsRow').innerHTML = CATEGORIES.map(c=>
+    `<button class="chip ${c.id===activeCategory?'active':''}" onclick="setCategory('${c.id}')">${c.icon} ${c.name}</button>`
+  ).join('');
+  const sc = document.getElementById('searchCategory');
+  sc.innerHTML = `<option value="all">كل الفئات</option>` + CATEGORIES.filter(c=>c.id!=='all').map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+}
+
+function setCategory(id){
+  activeCategory = id;
+  visibleCount = PAGE_SIZE;
+  document.getElementById('searchCategory').value = id;
+  renderCategoryUI();
+  renderGrid();
+}
+
+function performSearch(){
+  searchQuery = document.getElementById('searchInput').value.trim();
+  activeCategory = document.getElementById('searchCategory').value;
+  visibleCount = PAGE_SIZE;
+  renderCategoryUI();
+  renderGrid();
+  document.getElementById('listings').scrollIntoView({behavior:'smooth'});
+}
+
+document.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && document.activeElement && document.activeElement.id==='searchInput') performSearch();
+});
+
+/* ---------- Filters sidebar ---------- */
+function renderRatingOptions(){
+  const opts = [
+    {v:0, label:'كل التقييمات'},
+    {v:4, label:'★★★★ فأعلى'},
+    {v:3, label:'★★★ فأعلى'},
+  ];
+  document.getElementById('ratingOptions').innerHTML = opts.map(o=>
+    `<div class="rating-opt ${filterMinRating===o.v?'active':''}" onclick="setRatingFilter(${o.v})">${o.label}</div>`
+  ).join('');
+}
+
+function setRatingFilter(v){
+  filterMinRating = v;
+  visibleCount = PAGE_SIZE;
+  renderRatingOptions();
+  renderGrid();
+}
+
+function applyFilters(){
+  visibleCount = PAGE_SIZE;
+  renderGrid();
+}
+
+function resetFilters(){
+  document.getElementById('f_minPrice').value = '';
+  document.getElementById('f_maxPrice').value = '';
+  document.getElementById('f_type_auction').checked = true;
+  document.getElementById('f_type_fixed').checked = true;
+  document.getElementById('f_type_wholesale').checked = true;
+  document.getElementById('f_cond_new').checked = true;
+  document.getElementById('f_cond_used').checked = true;
+  document.getElementById('sortSelect').value = 'newest';
+  filterMinRating = 0;
+  activeCategory = 'all';
+  searchQuery='';
+  document.getElementById('searchInput').value='';
+  visibleCount = PAGE_SIZE;
+  renderCategoryUI();
+  renderRatingOptions();
+  renderGrid();
+}
+
+function getFilteredSorted(){
+  const minPrice = Number(document.getElementById('f_minPrice').value) || 0;
+  const maxPrice = Number(document.getElementById('f_maxPrice').value) || Infinity;
+  const wantAuction = document.getElementById('f_type_auction').checked;
+  const wantFixed = document.getElementById('f_type_fixed').checked;
+  const wantWholesale = document.getElementById('f_type_wholesale').checked;
+  const wantNew = document.getElementById('f_cond_new').checked;
+  const wantUsed = document.getElementById('f_cond_used').checked;
+  const sort = document.getElementById('sortSelect').value;
+
+  let list = products.filter(p=>{
+    const matchesCat = activeCategory==='all' || p.category===activeCategory;
+    const matchesQuery = !searchQuery || p.title.toLowerCase().includes(searchQuery.toLowerCase());
+    const priceVal = p.type==='auction' ? p.currentBid : (p.type==='wholesale' ? p.bulkPrice : p.price);
+    const matchesPrice = priceVal>=minPrice && priceVal<=maxPrice;
+    
+    const matchesType = (p.type==='auction' && wantAuction) || (p.type==='fixed' && wantFixed) || (p.type==='wholesale' && wantWholesale);
+    const matchesCond = (p.condition==='جديد' && wantNew) || (p.condition==='مستعمل' && wantUsed);
+    const matchesRating = avgRating(p) >= filterMinRating;
+
+    return matchesCat && matchesQuery && matchesPrice && matchesType && matchesCond && matchesRating;
+  });
+
+  if(sort==='price_asc') list.sort((a,b)=>(a.type==='auction'?a.currentBid:(a.type==='wholesale'?a.bulkPrice:a.price))-(b.type==='auction'?b.currentBid:(b.type==='wholesale'?b.bulkPrice:b.price)));
+  else if(sort==='price_desc') list.sort((a,b)=>(b.type==='auction'?b.currentBid:(b.type==='wholesale'?b.bulkPrice:b.price))-(a.type==='auction'?a.currentBid:(a.type==='wholesale'?a.bulkPrice:a.price)));
+  else if(sort==='rating') list.sort((a,b)=>avgRating(b)-avgRating(a));
+  else if(sort==='popular') list.sort((a,b)=>((b.sold||b.bids||0))-((a.sold||a.bids||0)));
+  else list.sort((a,b)=>b.id-a.id);
+
+  return list;
+}
+
+/* ---------- Grid render ---------- */
+function renderGrid(){
+  const full = getFilteredSorted();
+  document.getElementById('resultsTitle').textContent = activeCategory==='all' ? 'جميع المنتجات' : catName(activeCategory);
+  document.getElementById('resultsCount').textContent = `${full.length} نتيجة متاحة`;
+  const grid = document.getElementById('productGrid');
+  if(full.length===0){
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="ic">🔍</div>لا توجد نتائج مطابقة لفلاترك الحالية.</div>`;
+    document.getElementById('loadMoreWrap').innerHTML = '';
+    return;
+  }
+  const list = full.slice(0, visibleCount);
+  grid.innerHTML = list.map(p=>cardHtml(p)).join('');
+  const wrap = document.getElementById('loadMoreWrap');
+  wrap.innerHTML = visibleCount < full.length ? `<button class="btn btn-outline" onclick="loadMore()">تحميل المزيد (${full.length - visibleCount} متبقية)</button>` : '';
+}
+
+function loadMore(){
+  visibleCount += PAGE_SIZE;
+  renderGrid();
+}
+
+function cardHtml(p){
+  const bg = colorFor(p.id);
+  const isFav = wishlist.has(p.id);
+  const rating = avgRating(p);
+  const reviewCount = (p.reviewsList||[]).length;
+  
+  let typeTag = '';
+  let priceBlock = '';
+  let actionBlock = '';
+  let timerBlock = '';
+
+  if(p.type==='auction'){
+    typeTag = `<span class="tag auction">🏺 مزاد حي</span>`;
+    const left = p.endTime - Date.now();
+    const t = timeParts(left);
+    priceBlock = `<div class="price-row"><span class="amount">$${p.currentBid.toLocaleString()}</span><span class="meta" style="font-size:11px;color:var(--muted)">السعر الحالي</span></div>`;
+    timerBlock = `<div class="mini-timer" data-timer="${p.id}">${t.ended?'انتهى المزاد':`⏱ ${t.h>0?pad(t.h)+':':''}${pad(t.m)}:${pad(t.s)} متبقية`}</div>`;
+    actionBlock = `<button class="btn btn-primary" onclick="openDetail(${p.id});event.stopPropagation();">زايد الآن</button>`;
+  } else if(p.type==='wholesale'){
+    typeTag = `<span class="tag wholesale">🏭 جملة (MOQ ${p.moq})</span>`;
+    priceBlock = `<div class="price-row"><span class="amount">$${p.bulkPrice.toLocaleString()}</span><span style="font-size:11px;color:var(--muted);">القطعة (جملة)</span></div>`;
+    actionBlock = `<button class="btn btn-alibaba" onclick="openDetail(${p.id});event.stopPropagation();">اطلب جملة</button>`;
+  } else {
+    typeTag = `<span class="tag fixed">⚡ شريحة أمازون</span>`;
+    const discount = p.originalPrice ? Math.round((1 - p.price/p.originalPrice)*100) : 0;
+    priceBlock = `<div class="price-row"><span class="amount">$${p.price.toLocaleString()}${p.originalPrice?`<span class="orig">$${p.originalPrice.toLocaleString()}</span>`:''}</span></div>`;
+    actionBlock = `<button class="btn btn-green" onclick="addToCart(${p.id});event.stopPropagation();">أضف للسلة</button>`;
+  }
+
+  return `
+    <div class="card" onclick="openDetail(${p.id})">
+      <div class="card-img" style="background:${bg}">
+        <span>${p.icon}</span>
+        ${typeTag}
+        ${p.bestseller?`<span class="ribbon">🏆 الأكثر مبيعًا</span>`:''}
+        <button class="fav-btn ${isFav?'active':''}" onclick="toggleWishlist(${p.id});event.stopPropagation();">${isFav?'❤️':'🤍'}</button>
+      </div>
+      <div class="card-body">
+        <h4>${p.title}</h4>
+        <div class="seller">المورد: ${p.seller} · ⭐ ${p.sellerRating||rating.toFixed(1)}</div>
+        <div style="display:flex;gap:4px;margin:2px 0;">
+          ${p.isVerified?'<span class="badge-verified">✔ بائع معتمد</span>':''}
+          ${p.tradeAssurance?'<span class="badge-assurance">🛡️ ضمان التجارة</span>':''}
         </div>
+        <div class="rating-line">${starsHtml(rating)} ${rating.toFixed(1)} (${reviewCount})</div>
+        ${priceBlock}
+        ${p.freeShipping?`<div style="font-size:10.5px;color:var(--green);font-weight:700;">🚚 شحن مجاني وضمان استرجاع</div>`:''}
+        ${timerBlock}
+        <div class="card-actions" onclick="event.stopPropagation()">${actionBlock}</div>
+      </div>
+    </div>`;
+}
+
+/* ---------- Featured lantern ---------- */
+function renderFeatured(){
+  const auctions = products.filter(p=>p.type==='auction' && p.endTime>Date.now());
+  if(auctions.length===0){
+    document.getElementById('featuredLantern').innerHTML='';
+    return;
+  }
+  const p = auctions.reduce((soonest,cur)=> cur.endTime<soonest.endTime?cur:soonest, auctions[0]);
+  const left = p.endTime - Date.now();
+  const t = timeParts(left);
+
+  document.getElementById('featuredLantern').innerHTML = `
+    <div class="lantern-top"><span>🔥 مزاد حي مميز (eBay)</span><span>${p.bids} مزايدة</span></div>
+    <div class="lantern-img" style="background:${colorFor(p.id)}">${p.icon}</div>
+    <div class="lantern-body">
+      <h3>${p.title}</h3>
+      <div class="lantern-price"><span class="cur">$${p.currentBid.toLocaleString()}</span><span class="lbl">السعر الحالي</span></div>
+      <div class="clock">
+        <div class="cell">${pad(t.h)}<small>ساعة</small></div>
+        <div class="cell">${pad(t.m)}<small>دقيقة</small></div>
+        <div class="cell">${pad(t.s)}<small>ثانية</small></div>
+      </div>
+      <button class="btn btn-primary btn-block" style="margin-top:14px;" onclick="openDetail(${p.id})">شارك في المزايدة</button>
+    </div>`;
+}
+
+/* ---------- Live timers interval ---------- */
+setInterval(()=>{
+  document.querySelectorAll('[data-timer]').forEach(el=>{
+    const p = products.find(x=>x.id===Number(el.dataset.timer));
+    if(!p) return;
+    const t = timeParts(p.endTime - Date.now());
+    el.textContent = t.ended ? 'انتهى المزاد' : `⏱ ${t.h>0?pad(t.h)+':':''}${pad(t.m)}:${pad(t.s)} متبقية`;
+  });
+}, 1000);
+
+/* ---------- Modals ---------- */
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+let currentDetailId = null, currentDetailTab='desc', selectedThumb=0, pickedReviewStars=5, detailQty=1;
+
+function openDetail(id){
+  currentDetailId = id;
+  currentDetailTab='desc';
+  selectedThumb=0;
+  pickedReviewStars=5;
+  detailQty = products.find(x=>x.id===id)?.moq || 1;
+  renderDetail();
+  openModal('detailModal');
+}
+
+function renderDetail(){
+  const p = products.find(x=>x.id===currentDetailId);
+  if(!p) return;
+  const rating = avgRating(p);
+  const images = p.images && p.images.length ? p.images : [p.icon];
+  const isFav = wishlist.has(p.id);
+
+  let html = `
+    <div class="gallery-main" style="background:${colorFor(p.id)}">${images[selectedThumb]}</div>
+    <div class="gallery-thumbs">${images.map((im,i)=>`<button type="button" class="thumb ${i===selectedThumb?'active':''}" onclick="selectThumb(${i})">${im}</button>`).join('')}</div>
+    <h2 style="font-size:18.5px;color:var(--navy);margin-bottom:6px;">${p.title}</h2>
+    <div class="seller">المورد / البائع: ${p.seller} · ⭐ ${p.sellerRating||rating.toFixed(1)} · التصنيف: ${catName(p.category)}</div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:6px;">
+      ${p.isVerified?'<span class="badge-verified">✔ بائع معتمد (Alibaba)</span>':''}
+      ${p.tradeAssurance?'<span class="badge-assurance">🛡️ ضمان التجارة</span>':''}
+      <button class="btn btn-ghost btn-sm" onclick="toggleWishlist(${p.id});renderDetail();">${isFav?'❤️ في المفضلة':'🤍 أضف للمفضلة'}</button>
     </div>
+    <div class="rating-line" style="margin-top:8px;">${starsHtml(rating,'lg')} ${rating.toFixed(1)} من 5 (${(p.reviewsList||[]).length} تقييم)</div>
+  `;
 
-    <!-- Cart Modal -->
-    <div class="modal-overlay" id="cartModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>سلة المشتريات الكونّية الموحدة</h2>
-                <button class="close-modal" onclick="closeCartModal()">×</button>
-            </div>
-            <div id="cartItemsList"></div>
-            
-            <div class="checkout-summary-box">
-                <div class="summary-row">
-                    <span>مجموع المنتجات:</span>
-                    <span id="subtotalText">0.00</span>
-                </div>
-                <div class="summary-row">
-                    <span>رسوم الشحن الفضائي الدولي:</span>
-                    <span id="shippingText">5.00</span>
-                </div>
-                <div class="summary-row">
-                    <span>الضرائب والجمارك الذكية:</span>
-                    <span id="taxText">0.00</span>
-                </div>
-                <div class="summary-row total">
-                    <span>المجموع الكلي النهائي:</span>
-                    <span id="finalTotalText">0.00</span>
-                </div>
-            </div>
-
-            <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: #38bdf8;">اختر بوابة الدفع المشفرة:</h4>
-            <div class="payment-methods">
-                <div class="payment-option selected" onclick="selectPayment('visa', this)">بطاقة ائتمانية دولية</div>
-                <div class="payment-option" onclick="selectPayment('paypal', this)">PayPal الآمن</div>
-                <div class="payment-option" onclick="selectPayment('crypto', this)">عملات رقمية مشفرة</div>
-            </div>
-
-            <button class="btn-checkout" onclick="checkout()">إتمام الطلب الكوني الآمن فوراً</button>
+  if(p.type==='auction'){
+    const left = p.endTime - Date.now();
+    const t = timeParts(left);
+    html += `
+      <div class="detail-price">
+        <div><div style="font-size:11px;color:var(--muted);">السعر الحالي (eBay)</div><div class="amount">$${p.currentBid.toLocaleString()}</div></div>
+        <div style="text-align:left"><div style="font-size:11px;color:var(--muted);">الوقت المتبقي</div><div style="font-weight:800;color:var(--terracotta);">${t.ended?'انتهى المزاد':`${t.h>0?pad(t.h)+':':''}${pad(t.m)}:${pad(t.s)}`}</div></div>
+      </div>`;
+    if(!t.ended){
+      html += `
+        <div class="field">
+          <label>ضع مزايدتك (الحد الأدنى $${(p.currentBid+p.minIncrement).toLocaleString()})</label>
+          <div style="display:flex;gap:10px;">
+            <input type="number" id="bidInput" min="${p.currentBid+p.minIncrement}" placeholder="${p.currentBid+p.minIncrement}" style="flex:1;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;font-family:inherit;">
+            <button class="btn btn-primary" onclick="placeBid(${p.id})">زايد</button>
+          </div>
         </div>
-    </div>
+        ${p.buyNowPrice?`<button class="btn btn-gold btn-block" onclick="buyNowAuction(${p.id})">⚡ اشترِ الآن فورًا بسعر $${p.buyNowPrice.toLocaleString()}</button>`:''}`;
+    }
+    html += `<div class="bid-history"><h4 style="font-size:13px;margin-bottom:6px;">سجل المزايدات الحية</h4>${p.history.map(h=>`<div class="row"><span>${h.bidder}</span><span>$${h.amount.toLocaleString()}</span></div>`).join('')}</div>`;
+  } else if(p.type==='wholesale'){
+    html += `
+      <div class="detail-price">
+        <div><div style="font-size:11px;color:var(--muted);">سعر الجملة المصنعي (Alibaba)</div><div class="amount">$${p.bulkPrice.toLocaleString()} <span style="font-size:12px;font-weight:normal;color:var(--muted)">/قطعة</span></div></div>
+        <div style="text-align:left"><div style="font-size:11px;color:var(--muted);">الحد الأدنى (MOQ)</div><div style="font-weight:800;color:var(--alibaba-orange);">${p.moq} قطعة</div></div>
+      </div>
+      <table class="bulk-table">
+        <tr><th>الكمية (قطعة)</th><th>السعر للقطعة</th></tr>
+        <tr><td>${p.moq} - 99</td><td>$${p.bulkPrice.toLocaleString()}</td></tr>
+        <tr><td>100 - 999</td><td>$${(p.bulkPrice*0.9).toFixed(2)}</td></tr>
+        <tr><td>1000+</td><td>$${(p.bulkPrice*0.8).toFixed(2)}</td></tr>
+      </table>
+      <div class="qty-select">
+        <label style="font-weight:700;font-size:13px;">الكمية المطلوبة:</label>
+        <button type="button" onclick="changeDetailQty(-5)">−</button>
+        <span id="detailQtyLabel">${detailQty}</span>
+        <button type="button" onclick="changeDetailQty(5)">+</button>
+      </div>
+      <button class="btn btn-alibaba btn-block" onclick="addToCart(${p.id}, detailQty)">🛒 طلب كمية الجملة</button>
+      <button class="btn btn-outline btn-block" style="margin-top:8px;" onclick="openModal('rfqModal')">📋 اطلب تفصيل أو شعار مخصص (RFQ)</button>`;
+  } else {
+    html += `
+      <div class="detail-price">
+        <div><div style="font-size:11px;color:var(--muted);">سعر أمازون الفوري</div><div class="amount">$${p.price.toLocaleString()}</div></div>
+        <div style="text-align:left"><div style="font-size:11px;color:var(--muted);">المتوفر في المخزن</div><div style="font-weight:800;">${p.stock} قطعة</div></div>
+      </div>
+      <div class="qty-select">
+        <label style="font-weight:700;font-size:13px;">الكمية:</label>
+        <button type="button" onclick="changeDetailQty(-1)">−</button>
+        <span id="detailQtyLabel">${detailQty}</span>
+        <button type="button" onclick="changeDetailQty(1)">+</button>
+      </div>
+      <button class="btn btn-green btn-block" onclick="addToCart(${p.id}, detailQty)">🛒 أضف للسلة</button>`;
+  }
 
-    <!-- Tracking Modal -->
-    <div class="modal-overlay" id="trackingModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>نظام تتبع الشحنات الفضائي اللحظي</h2>
-                <button class="close-modal" onclick="closeTrackingModal()">×</button>
-            </div>
-            <div class="interactive-box" style="margin-top:0;">
-                <label style="font-size:0.85rem; color:var(--text-muted);">أدخل رقم بوليصة التتبع الكوني:</label>
-                <input type="text" id="trackInput" placeholder="مثال: OMNI-9982-JO" style="margin-top:0.4rem;">
-                <button class="btn-action" style="margin-top:0.8rem; width:100%;" onclick="trackShipment()">تتبع موقع الشحنة الفضائي</button>
-            </div>
-            <div id="trackingResult" style="margin-top: 1.5rem; font-size: 0.9rem;"></div>
+  html += `
+    <div class="tabs" style="margin-top:18px;">
+      <button class="${currentDetailTab==='desc'?'active':''}" onclick="switchDetailTab('desc')">الوصف والمواصفات</button>
+      <button class="${currentDetailTab==='reviews'?'active':''}" onclick="switchDetailTab('reviews')">التقييمات (${(p.reviewsList||[]).length})</button>
+    </div>
+    <div class="tabpane ${currentDetailTab==='desc'?'active':''}" id="pane-desc">
+      <p style="color:var(--muted);font-size:13px;">${p.desc}</p>
+    </div>
+    <div class="tabpane ${currentDetailTab==='reviews'?'active':''}" id="pane-reviews">
+      <div class="field">
+        <label>أضف تقييمك</label>
+        <div class="star-pick" id="starPick">${[1,2,3,4,5].map(n=>`<span class="${n<=pickedReviewStars?'on':''}" onclick="pickStars(${n})">★</span>`).join('')}</div>
+        <textarea id="reviewComment" placeholder="اكتب تجربتك مع المورد أو المنتج..."></textarea>
+        <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="submitReview(${p.id})">نشر التقييم</button>
+      </div>
+      ${(p.reviewsList||[]).map(r=>`
+        <div class="review-item">
+          <div class="rh"><span class="author">${r.author}</span>${starsHtml(r.rating)}</div>
+          <p>${r.comment}</p>
+        </div>`).join('') || '<p style="color:var(--muted);font-size:13px;">لا توجد تقييمات بعد.</p>'}
+    </div>`;
+
+  document.getElementById('detailBody').innerHTML = html;
+}
+
+function selectThumb(i){ selectedThumb = i; renderDetail(); }
+function switchDetailTab(tab){ currentDetailTab = tab; renderDetail(); }
+function pickStars(n){ pickedReviewStars = n; renderDetail(); }
+function changeDetailQty(delta){
+  const p = products.find(x=>x.id===currentDetailId);
+  const min = p.moq || 1;
+  detailQty = Math.max(min, detailQty + delta);
+  const label = document.getElementById('detailQtyLabel');
+  if(label) label.textContent = detailQty;
+}
+
+function submitReview(id){
+  const p = products.find(x=>x.id===id);
+  const comment = document.getElementById('reviewComment').value.trim();
+  if(!comment){ showToast('⚠️ يرجى كتابة نص التقييم'); return; }
+  p.reviewsList = p.reviewsList || [];
+  p.reviewsList.unshift({author: user?user.name:'أنت', rating: pickedReviewStars, comment});
+  showToast('✅ شكرًا لك، تم نشر تقييمك');
+  pickedReviewStars = 5;
+  renderDetail();
+  renderGrid();
+}
+
+function placeBid(id){
+  const p = products.find(x=>x.id===id);
+  const amount = Number(document.getElementById('bidInput').value);
+  const minAllowed = p.currentBid + p.minIncrement;
+  if(!amount || amount < minAllowed){
+    showToast(`⚠️ يجب أن تكون المزايدة $${minAllowed.toLocaleString()} على الأقل`);
+    return;
+  }
+  p.currentBid = amount;
+  p.bids += 1;
+  p.history.unshift({bidder: user ? user.name.slice(0,1)+'***' : 'أنت', amount});
+  showToast('✅ تم تسجيل مزايدتك بنجاح!');
+  renderDetail();
+  renderGrid();
+  renderFeatured();
+}
+
+function buyNowAuction(id){
+  const p = products.find(x=>x.id===id);
+  cart.push({id, qty:1, overridePrice:p.buyNowPrice});
+  updateCartBadge();
+  showToast(`⚡ تم الشراء الفوري بسعر $${p.buyNowPrice.toLocaleString()} وأُضيف للسلة`);
+  closeModal('detailModal');
+}
+
+/* ---------- Wishlist ---------- */
+function toggleWishlist(id){
+  if(wishlist.has(id)){
+    wishlist.delete(id);
+    showToast('تمت الإزالة من المفضلة');
+  } else {
+    wishlist.add(id);
+    showToast('❤️ أُضيف إلى المفضلة');
+  }
+  updateWishBadge();
+  renderGrid();
+}
+
+function updateWishBadge(){ document.getElementById('wishBadge').textContent = wishlist.size; }
+
+function openWishlist(){
+  renderWishlist();
+  document.getElementById('wishDrawer').classList.add('open');
+  document.getElementById('drawerOverlay').classList.add('open');
+}
+
+function renderWishlist(){
+  const wrap = document.getElementById('wishItems');
+  if(wishlist.size===0){
+    wrap.innerHTML = `<div class="empty-state"><div class="ic">❤️</div>لا توجد عناصر في المفضلة بعد.</div>`;
+    return;
+  }
+  wrap.innerHTML = [...wishlist].map(id=>{
+    const p = products.find(x=>x.id===id);
+    if(!p) return '';
+    const price = p.type==='auction' ? p.currentBid : (p.type==='wholesale'?p.bulkPrice:p.price);
+    return `
+      <div class="cart-item">
+        <div class="ci-img" style="background:${colorFor(p.id)}">${p.icon}</div>
+        <div class="ci-info">
+          <h5>${p.title}</h5>
+          <div style="font-size:13px;font-weight:800;color:var(--navy);">$${price.toLocaleString()}</div>
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <button class="btn btn-sm btn-green" onclick="addToCart(${p.id});">أضف للسلة</button>
+            <button class="remove-x" onclick="toggleWishlist(${p.id});renderWishlist();">إزالة</button>
+          </div>
         </div>
-    </div>
+      </div>`;
+  }).join('');
+}
 
-    <!-- Floating AI Chatbot -->
-    <div class="ai-chat-float">
-        <div class="ai-chat-box" id="aiChatBox">
-            <div class="ai-chat-header">
-                <span>🤖 مساعد GlobalX الذكي</span>
-                <button class="close-modal" onclick="toggleAIChat()" style="font-size:1.2rem;">×</button>
-            </div>
-            <div class="ai-chat-messages" id="aiChatMessages">
-                <div class="ai-msg">أهلاً بك يا محمد! أنا مساعدك الذكي في منصة Omniverse. كيف يمكنني مساعدتك في العصف الذهني أو صفقات التصدير والتجارة اليوم؟</div>
-            </div>
-            <div class="ai-chat-input-area">
-                <input type="text" id="aiUserInput" placeholder="اسأل المساعد الذكي..." onkeypress="handleAIChatKey(event)">
-                <button class="btn-action" style="padding: 0.4rem 0.8rem;" onclick="sendAIChat()">إرسال</button>
-            </div>
+/* ---------- Cart ---------- */
+function addToCart(id, qty){
+  const p = products.find(x=>x.id===id);
+  qty = qty || p.moq || 1;
+  const existing = cart.find(c=>c.id===id && !c.overridePrice);
+  if(existing){
+    existing.qty += qty;
+  } else {
+    cart.push({id, qty});
+  }
+  updateCartBadge();
+  showToast('🛒 تمت الإضافة إلى السلة بنجاح');
+}
+
+function updateCartBadge(){
+  document.getElementById('cartBadge').textContent = cart.reduce((s,c)=>s+c.qty,0);
+}
+
+function openCart(){
+  renderCart();
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('drawerOverlay').classList.add('open');
+}
+
+function closeAllDrawers(){
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('wishDrawer').classList.remove('open');
+  document.getElementById('drawerOverlay').classList.remove('open');
+}
+
+function renderCart(){
+  const wrap = document.getElementById('cartItems');
+  const foot = document.getElementById('cartFoot');
+  if(cart.length===0){
+    wrap.innerHTML = `<div class="empty-state"><div class="ic">🛒</div>سلتك فارغة حاليًا.</div>`;
+    foot.innerHTML = '';
+    return;
+  }
+  let total = 0;
+  wrap.innerHTML = cart.map((c,idx)=>{
+    const p = products.find(x=>x.id===c.id);
+    if(!p) return '';
+    const unit = c.overridePrice || (p.type==='auction' ? p.currentBid : (p.type==='wholesale'?p.bulkPrice:p.price));
+    total += unit * c.qty;
+    return `
+      <div class="cart-item">
+        <div class="ci-img" style="background:${colorFor(p.id)}">${p.icon}</div>
+        <div class="ci-info">
+          <h5>${p.title}</h5>
+          <div style="font-size:13px;font-weight:800;color:var(--navy);">$${unit.toLocaleString()} × ${c.qty}</div>
+          <div class="qty-ctrl">
+            <button onclick="changeQty(${idx},-1)">−</button><span>${c.qty}</span><button onclick="changeQty(${idx},1)">+</button>
+          </div>
+          <button class="remove-x" onclick="removeFromCart(${idx})">إزالة</button>
         </div>
-        <button class="ai-chat-btn" onclick="toggleAIChat()">🤖</button>
-    </div>
+      </div>`;
+  }).join('');
+  foot.innerHTML = `<div class="foot-row"><span>الإجمالي العالمي</span><span>$${total.toLocaleString()}</span></div><button class="btn btn-alibaba btn-block" onclick="checkout()">إتمام الشراء مع ضمان التجارة</button>`;
+}
 
-    <script>
-        const exchangeRates = {
-            JOD: { rate: 1.00, symbol: 'د.أ' },
-            USD: { rate: 1.41, symbol: '$' },
-            EUR: { rate: 1.30, symbol: '€' },
-            SAR: { rate: 5.29, symbol: 'ر.س' }
-        };
-        let currentCurrency = 'JOD';
+function changeQty(idx, delta){
+  const c = cart[idx];
+  const p = products.find(x=>x.id===c.id);
+  const step = p.type==='wholesale' ? 5 : 1;
+  c.qty += (delta > 0 ? step : -step);
+  const min = p.moq || 1;
+  if(c.qty < min) c.qty = min;
+  updateCartBadge();
+  renderCart();
+}
 
-        let products = [
-            { 
-                id: 1, title: 'لابتوب احترافي للألعاب والإنتاجية العالية', category: 'إلكترونيات', platform: 'amazon', 
-                price: 750.00, condition: 'جديد كلياً مع ضمان دولي Amazon Prime', desc: 'أداء مذهل مع معالج متطور وكارت شاشة مخصص لتشغيل أثقل البرامج وألعاب الجيل الجديد.', 
-                badge: 'الأكثر مبيعاً', rating: '4.9 / 5 (3,420 تقييم)', type: 'standard', moq: 1, 
-                shipping: 'شحن فضائي سريع ومجاني',
-                specs: { "المعالج": "Core i9 الجيل الأحدث", "الذاكرة": "32 جيجابايت RAM", "التخزين": "1 تيرابايت NVMe SSD", "الضمان": "ضمان مصنعي شامل سنتين" }
-            },
-            { 
-                id: 2, title: 'ساعة كلاسيكية نادرة (نظام مزاد مباشر)', category: 'أزياء', platform: 'ebay', 
-                price: 120.00, condition: 'مجدد واحترافي', desc: 'ساعة أصلية نادرة تتبع نظام المزايدة الحية عبر منصة eBay مع عداد تنازلي نشط.', 
-                badge: 'مزاد حي نشط', rating: '4.8 / 5 (980 تقييم)', type: 'auction', currentBid: 135.00, timeLeft: '04:12:35', moq: 1,
-                shipping: 'شحن مؤمن بالكامل (eBay Global)',
-                specs: { "الماركة": "Swiss Heritage", "مادة السوار": "جلد إيطالي أصلي", "مقاومة الماء": "حتى 100 متر", "الحالة": "ممتازة جداً" }
-            },
-            { 
-                id: 3, title: 'خط إنتاج وتوريد مستلزمات ذكية (للشركات)', category: 'منزل', platform: 'alibaba', 
-                price: 2500.00, condition: 'مباشرة من المصنع الرئيسي (OEM/ODM)', desc: 'بيع بالجملة للشركات والتجار بأسعار متدرجة بناءً على كميات التوريد (MOQ).', 
-                badge: 'جملة المصانع', rating: '4.9 / 5 (510 تقييم)', type: 'wholesale', moq: 10, 
-                shipping: 'شحن تجاري دولي متعدد الوسائط',
-                specs: { "بلد المنشأ": "المصانع الكبرى", "الحد الأدنى للطلب (MOQ)": "10 وحدات", "التجهيز": "خلال 5 أيام عمل", "التغليف": "مخصص للشركات والتجار" }
-            },
-            { 
-                id: 4, title: 'سماعات لاسلكية ذكية عازلة للضوضاء', category: 'إلكترونيات', platform: 'aliexpress', 
-                price: 28.50, condition: 'جديد بعبوة المصنع', desc: 'أفضل قيمة مقابل سعر مع شحن اقتصادي عالمي وعروض يومية متجددة.', 
-                badge: 'تخفيضات كبرى', rating: '4.6 / 5 (14,200 تقييم)', type: 'standard', moq: 1, 
-                shipping: 'شحن اقتصادي معتمد',
-                specs: { "الإصدار": "بلوتوث 5.4 متطور", "البطارية": "40 ساعة تشغيل متواصل", "العزل": "Active Noise Cancellation", "اللون": "فضي معدني" }
-            },
-            { 
-                id: 5, title: 'طقم أواني منزلية ذكية فائقة المتانة', category: 'منزل', platform: 'temu', 
-                price: 45.00, condition: 'جديد ومباشر من المصنع', desc: 'عروض السوبر المباشرة عبر منصة Temu بجودة تصنيع فائقة وأسعار تنافسية.', 
-                badge: 'عرض فائق', rating: '4.7 / 5 (8,900 تقييم)', type: 'standard', moq: 1, 
-                shipping: 'شحن مباشر سريع',
-                specs: { "المادة": "ستانلس ستيل مقاوم للصدأ", "القطع": "12 قطعة متكاملة", "المانع": "غير قابل للالتصاق" }
-            },
-            { 
-                id: 6, title: 'روبوت تنظيف منزلي ذكي متطور', category: 'منزل', platform: 'aliexpress', 
-                price: 195.00, condition: 'جديد كلياً بضمان الوكيل', desc: 'تنظيف بالمسح والشفط الذكي مع خريطة تفاعلية للمنزل عبر التطبيق.', 
-                badge: 'عرض خاص', rating: '4.8 / 5 (2,300 تقييم)', type: 'standard', moq: 1, 
-                shipping: 'شحن دولي سريع',
-                specs: { "قوة الشفط": "4000 باسكال", "الملاحة": "نظام LiDAR الذكي", "البطارية": "تغطية كاملة للمنزل بشحنة واحدة" }
-            }
-        ];
+function removeFromCart(idx){
+  cart.splice(idx,1);
+  updateCartBadge();
+  renderCart();
+}
 
-        let cart = [];
-        let selectedPaymentMethod = 'visa';
-        let totalRevenue = 1890.00;
-        let currentActiveProductId = null;
+function checkout(){
+  if(cart.length===0) return;
+  if(!user){
+    showToast('⚠️ يرجى تسجيل الدخول لإتمام عملية الشراء الآمنة');
+    closeAllDrawers();
+    openModal('loginModal');
+    return;
+  }
+  const items = cart.map(c=>{
+    const p = products.find(x=>x.id===c.id);
+    const unit = c.overridePrice || (p.type==='auction'?p.currentBid:(p.type==='wholesale'?p.bulkPrice:p.price));
+    return {title:p.title, qty:c.qty, price:unit};
+  });
+  const total = items.reduce((s,i)=>s+i.price*i.qty,0);
+  orders.unshift({id: 1000+orders.length+1, date: new Date().toLocaleDateString('ar-EG'), items, total, statusIndex: 1});
+  cart = [];
+  updateCartBadge();
+  renderCart();
+  showToast('🎉 تم تأكيد طلبك بنجاح وحمايته بضمان التجارة!');
+  closeAllDrawers();
+}
 
-        function formatPrice(amountInJOD) {
-            const cfg = exchangeRates[currentCurrency];
-            const converted = amountInJOD * cfg.rate;
-            return `${converted.toFixed(2)} ${cfg.symbol}`;
-        }
+/* ---------- Orders ---------- */
+function openOrders(){
+  renderOrders();
+  openModal('ordersModal');
+}
 
-        function changeCurrency() {
-            currentCurrency = document.getElementById('currencySelector').value;
-            filterProducts();
-            updateCartUI();
-            updateSellerHubUI();
-            if (currentActiveProductId !== null) {
-                showProductDetails(currentActiveProductId);
-            }
-        }
+function renderOrders(){
+  const body = document.getElementById('ordersBody');
+  if(orders.length===0){
+    body.innerHTML = `<div class="empty-state"><div class="ic">📦</div>لا توجد طلبات سابقة بعد.</div>`;
+    return;
+  }
+  const steps = ['تم الدفع بضمان التجارة','قيد التصنيع / الشحن','في الشحن الدولي','تم التسليم'];
+  body.innerHTML = orders.map(o=>`
+    <div class="order-card">
+      <div class="oh"><span>طلب رقم #${o.id}</span><span>${o.date}</span></div>
+      <div class="items">${o.items.map(i=>`${i.title} (×${i.qty})`).join('، ')}</div>
+      <div style="font-weight:800;color:var(--navy);font-size:13px;">الإجمالي: $${o.total.toLocaleString()}</div>
+      <div class="order-steps">${steps.map((s,i)=>`<div class="step ${i<=o.statusIndex?'done':''}"></div>`).join('')}</div>
+      <div class="status-label">${steps[o.statusIndex]}</div>
+    </div>`).join('');
+}
 
-        function renderProducts(items) {
-            const grid = document.getElementById('productsGrid');
-            if (items.length === 0) {
-                grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 4rem;">عذراً، لم نتمكن من العثور على منتجات تطابق معايير البحث في المنظومة.</p>`;
-                return;
-            }
-            grid.innerHTML = items.map(p => `
-                <div class="product-card" onclick="showProductDetails(${p.id})">
-                    ${p.badge ? `<div class="badge">${p.badge}</div>` : ''}
-                    <span class="platform-tag ${p.platform}">${p.platform.toUpperCase()}</span>
-                    <div class="product-img">${p.title}</div>
-                    <div class="product-body">
-                        <h3 class="product-title">${p.title}</h3>
-                        <p class="product-desc">${p.desc.substring(0, 60)}...</p>
-                        <div class="product-footer">
-                            <span class="price">${formatPrice(p.price)}</span>
-                            <button class="btn-action" onclick="event.stopPropagation(); addToCart(${p.id})">أضف للسلة</button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
+/* ---------- Notifications ---------- */
+function renderNotifs(){
+  document.getElementById('notifList').innerHTML = NOTIFS.map(n=>`
+    <div class="notif-item"><span class="ic">${n.ic}</span><div><div>${n.t}</div><div class="t">${n.time}</div></div></div>
+  `).join('');
+}
 
-        function filterProducts() {
-            const searchText = document.getElementById('searchInput').value.toLowerCase();
-            const selectedPlatform = document.querySelector('input[name="platform"]:checked').value;
-            const selectedCategory = document.querySelector('input[name="category"]:checked').value;
-            const selectedPriceRange = document.querySelector('input[name="pricerange"]:checked').value;
+function toggleDropdown(id){
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+  document.getElementById('notifBadge').style.display='none';
+}
 
-            const filtered = products.filter(p => {
-                const matchesSearch = p.title.toLowerCase().includes(searchText) || p.desc.toLowerCase().includes(searchText) || p.platform.toLowerCase().includes(searchText);
-                const matchesPlatform = selectedPlatform === 'all' || p.platform === selectedPlatform;
-                const matchesCategory = selectedCategory === 'all' || p.category === selectedCategory;
-                
-                let matchesPrice = true;
-                if (selectedPriceRange === 'low') matchesPrice = p.price < 100;
-                if (selectedPriceRange === 'high') matchesPrice = p.price >= 100;
+document.addEventListener('click', e=>{
+  const panel = document.getElementById('notifPanel');
+  if(panel.classList.contains('open') && !panel.contains(e.target) && !e.target.closest('.head-btn')){
+    panel.classList.remove('open');
+  }
+});
 
-                return matchesSearch && matchesPlatform && matchesCategory && matchesPrice;
-            });
-            renderProducts(filtered);
-        }
+/* ---------- RFQ & Sell forms ---------- */
+function submitRFQ(e){
+  e.preventDefault();
+  const item = document.getElementById('rfq_item').value;
+  const qty = document.getElementById('rfq_qty').value;
+  showToast(`✅ تم إرسال طلب عرض السعر (${qty} قطعة من ${item}) إلى أكثر من 500 مصنع معتمد!`);
+  closeModal('rfqModal');
+  e.target.reset();
+}
 
-        function switchView(viewName) {
-            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-            if (viewName === 'home') {
-                currentActiveProductId = null;
-                document.getElementById('homeView').classList.add('active');
-                window.scrollTo(0, 0);
-            } else if (viewName === 'details') {
-                document.getElementById('detailsView').classList.add('active');
-                window.scrollTo(0, 0);
-            } else if (viewName === 'sellerHub') {
-                currentActiveProductId = null;
-                document.getElementById('sellerHubView').classList.add('active');
-                updateSellerHubUI();
-                window.scrollTo(0, 0);
-            }
-        }
+function renderSellFormExtras(){
+  document.getElementById('sf_category').innerHTML = CATEGORIES.filter(c=>c.id!=='all').map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+  document.getElementById('sf_icons').innerHTML = ICON_CHOICES.map(ic=>
+    `<button type="button" class="swatch ${ic===sellIcon?'active':''}" style="background:${colorFor(ic.charCodeAt(0))}" onclick="pickIcon(this,'${ic}')">${ic}</button>`
+  ).join('');
+}
 
-        function showProductDetails(id) {
-            const p = products.find(item => item.id === id);
-            if (!p) return;
-            currentActiveProductId = id;
+function pickIcon(btn, ic){
+  sellIcon = ic;
+  document.querySelectorAll('#sf_icons .swatch').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
 
-            let interactiveHTML = '';
-            if (p.type === 'auction') {
-                interactiveHTML = `
-                    <div class="interactive-box">
-                        <strong>⚡ نظام مزاد eBay الحي والعد التنازلي:</strong>
-                        <p style="font-size:0.85rem; color: var(--text-muted); margin-top:0.3rem;">السعر الحالي: <span style="color:#34d399; font-weight:bold;">${formatPrice(p.currentBid)}</span> | ينتهي خلال: <span style="color:#f59e0b; font-weight:bold;">${p.timeLeft}</span></p>
-                        <input type="number" id="bidAmountInput" placeholder="أدخل مبلغ المزايدة الأعلى..." min="${p.currentBid + 1}">
-                        <button class="btn-action" style="margin-top:0.6rem; width:100%;" onclick="placeBid(${p.id})">تقديم مزايدة حية فوريّة</button>
-                    </div>
-                `;
-            } else if (p.type === 'wholesale') {
-                interactiveHTML = `
-                    <div class="interactive-box">
-                        <strong>🏭 نظام شرائح الأسعار وتوريد المصانع (Alibaba MOQ):</strong>
-                        <p style="font-size:0.85rem; color: var(--text-muted); margin-top:0.3rem;">الحد الأدنى: <strong>${p.moq} وحدات</strong> (خصم تلقائي للكميات الكبيرة).</p>
-                        <input type="number" id="qtyInput" value="${p.moq}" min="${p.moq}" onchange="updateWholesalePrice(this, ${p.price})">
-                        <p style="margin-top:0.6rem; font-size:0.9rem;">الإجمالي التجاري: <span id="wholesaleTotal" style="color:#34d399; font-weight:bold;">${formatPrice(p.price * p.moq)}</span></p>
-                    </div>
-                `;
-            } else {
-                interactiveHTML = `
-                    <div class="interactive-box">
-                        <strong>🤖 ميزة مفاوض الذكاء الاصطناعي (AI Price Negotiator):</strong>
-                        <p style="font-size:0.85rem; color: var(--text-muted); margin-top:0.3rem;">اضغط لتشغيل المفاوض الآلي للحصول على خصم إضافي حتى 10%.</p>
-                        <button class="btn-action" style="margin-top:0.6rem; width:100%; background:var(--accent);" onclick="negotiateAI(${p.id})">بدء التفاوض الذكي للحصول على خصم</button>
-                    </div>
-                `;
-            }
+function toggleSellType(){
+  const type = document.getElementById('sf_type').value;
+  document.getElementById('sf_priceLabel').textContent = type==='auction' ? 'سعر بدء المزاد ($)' : (type==='wholesale'?'سعر الجملة للقطعة ($)':'سعر الشراء الفوري ($)');
+  document.getElementById('sf_durationField').style.display = type==='auction' ? 'block' : 'none';
+  document.getElementById('wholesaleFields').style.display = type==='wholesale' ? 'grid' : 'none';
+}
 
-            let specsHTML = '';
-            if (p.specs) {
-                let rows = '';
-                for (const [key, value] of Object.entries(p.specs)) {
-                    rows += `<tr><th>${key}</th><td>${value}</td></tr>`;
-                }
-                specsHTML = `
-                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.6rem; color: #38bdf8;">المواصفات الفنية التفصيلية:</h4>
-                    <table class="specs-table">${rows}</table>
-                `;
-            }
+function submitListing(e){
+  e.preventDefault();
+  const title = document.getElementById('sf_title').value.trim();
+  const category = document.getElementById('sf_category').value;
+  const type = document.getElementById('sf_type').value;
+  const price = Number(document.getElementById('sf_price').value);
+  const desc = document.getElementById('sf_desc').value.trim() || 'منتج معتمد بضمان الجودة العالمية.';
+  const condition = document.getElementById('sf_condition').value;
 
-            const container = document.getElementById('productDetailsContent');
-            container.innerHTML = `
-                <div class="details-img-box">${p.title}</div>
-                <div class="details-info">
-                    <span class="platform-tag ${p.platform}" style="position:relative; display:inline-block; margin-bottom:0.75rem;">المنصة الأم: ${p.platform.toUpperCase()}</span>
-                    <h1>${p.title}</h1>
-                    <div class="meta">⭐ تقييم الموثوقية الكوني: ${p.rating}</div>
-                    <div class="meta">📋 حالة المنتج: <strong>${p.condition}</strong></div>
-                    <div class="meta">📦 معايير الشحن: ${p.shipping}</div>
-                    <p style="color: var(--text-muted); margin-bottom: 1.2rem; line-height: 1.7;">${p.desc}</p>
-                    
-                    ${specsHTML}
-                    ${interactiveHTML}
+  if(!title || !price || price<=0){
+    showToast('⚠️ يرجى إكمال الحقول المطلوبة بشكل صحيح');
+    return false;
+  }
 
-                    <div class="price" id="displayPrice" style="margin-bottom: 1.5rem; font-size: 1.8rem; margin-top:1rem;">${formatPrice(p.price)}</div>
-                    <button class="btn-action" style="padding: 0.8rem 2rem; font-size: 1.05rem; width:100%;" onclick="addToCart(${p.id})">إضافة إلى سلة الشراء الكونّية</button>
-                </div>
-            `;
-            switchView('details');
-        }
+  const newProduct = {
+    id: nextId++,
+    title, category, icon: sellIcon,
+    images:[sellIcon,sellIcon,sellIcon],
+    seller: user ? user.name : 'مورد معتمد جديد',
+    sellerRating: 5.0,
+    condition, freeShipping: true,
+    bestseller: false,
+    isVerified: true,
+    tradeAssurance: true,
+    desc, rating: 0, reviewsList:[]
+  };
 
-        function negotiateAI(id) {
-            const p = products.find(item => item.id === id);
-            if (!p) return;
-            let discount = p.price * 0.08;
-            p.price = parseFloat((p.price - discount).toFixed(2));
-            alert(`نجح المفاوض الآلي! وافق التاجر والمصنع على منحك خصماً خاصاً بنسبة 8%. السعر الجديد: ${formatPrice(p.price)}`);
-            showProductDetails(id);
-        }
+  if(type==='auction'){
+    Object.assign(newProduct, {
+      type:'auction', currentBid:price, startBid:price, minIncrement:5,
+      buyNowPrice: Math.round(price*1.5), bids:0,
+      endTime: Date.now()+1000*60*60*24, history:[]
+    });
+  } else if(type==='wholesale'){
+    const moq = Number(document.getElementById('sf_moq').value) || 10;
+    const bulkPrice = Number(document.getElementById('sf_bulkPrice').value) || price;
+    Object.assign(newProduct, { type:'wholesale', bulkPrice, moq, stock:1000 });
+  } else {
+    Object.assign(newProduct, { type:'fixed', price, originalPrice:null, stock:50, sold:0 });
+  }
 
-        function triggerAIOptimizer() {
-            products.forEach(p => {
-                if (p.price > 50) p.price = parseFloat((p.price * 0.95).toFixed(2));
-            });
-            filterProducts();
-            alert('تم تشغيل خوارزميات الذكاء الاصطناعي بنجاح وتحديث الأسعار لتصبح الأرخص عالمياً في المنظومة!');
-        }
+  products.unshift(newProduct);
+  document.getElementById('sellForm').reset();
+  sellIcon='📦';
+  renderSellFormExtras();
+  toggleSellType();
+  closeModal('sellModal');
+  renderGrid();
+  renderFeatured();
+  showToast('✅ تم نشر منتجك أو خط إنتاجك بنجاح على المنصة العالمية!');
+  return false;
+}
 
-        function placeBid(id) {
-            const bidInput = document.getElementById('bidAmountInput');
-            const val = parseFloat(bidInput.value);
-            const p = products.find(item => item.id === id);
-            if (isNaN(val) || val <= p.currentBid) {
-                alert('يجب أن تكون قيمة المزايدة أعلى من السعر الحالي!');
-                return;
-            }
-            p.currentBid = val;
-            p.price = val;
-            alert(`تم تسجيل مزايدتك بنجاح بقيمة ${formatPrice(val)} عبر منصة eBay المدمجة!`);
-            showProductDetails(id);
-        }
+/* ---------- Auth ---------- */
+function switchAuthTab(mode){
+  authMode = mode;
+  document.getElementById('tabLogin').classList.toggle('active', mode==='login');
+  document.getElementById('tabSignup').classList.toggle('active', mode==='signup');
+  document.getElementById('nameField').style.display = mode==='signup' ? 'block' : 'none';
+  document.getElementById('loginTitle').textContent = mode==='login' ? 'تسجيل الدخول الموحد' : 'إنشاء حساب تجاري جديد';
+  document.getElementById('authSubmitBtn').textContent = mode==='login' ? 'دخول' : 'إنشاء الحساب';
+}
 
-        function updateWholesalePrice(input, basePrice) {
-            let qty = parseInt(input.value) || 1;
-            let discountMultiplier = qty >= 20 ? 0.90 : (qty >= 10 ? 0.95 : 1.00);
-            let total = qty * basePrice * discountMultiplier;
-            document.getElementById('wholesaleTotal').innerText = formatPrice(total);
-        }
+function doLogin(e){
+  e.preventDefault();
+  const email = document.getElementById('auth_email').value.trim();
+  const name = authMode==='signup' ? (document.getElementById('auth_name').value.trim() || 'مستثمر جديد') : email.split('@')[0];
+  user = { name, email };
+  document.getElementById('userLabel').textContent = name;
+  closeModal('loginModal');
+  showToast(`👋 أهلاً بك في المنصة، ${name}!`);
+  e.target.reset();
+  return false;
+}
 
-        function addToCart(id) {
-            const p = products.find(item => item.id === id);
-            if (!p) return;
-            
-            let finalPrice = p.price;
-            let qty = 1;
-            
-            if (p.type === 'wholesale') {
-                const qtyEl = document.getElementById('qtyInput');
-                if (qtyEl) {
-                    qty = parseInt(qtyEl.value) || p.moq;
-                    let discountMultiplier = qty >= 20 ? 0.90 : (qty >= 10 ? 0.95 : 1.00);
-                    finalPrice = p.price * qty * discountMultiplier;
-                }
-            }
-
-            cart.push({ ...p, purchasedPrice: finalPrice, quantity: qty });
-            updateCartUI();
-            alert(`تمت إضافة المنتج بنجاح إلى السلة الكونّية عبر منصة ${p.platform.toUpperCase()}!`);
-        }
-
-        function updateCartUI() {
-            document.getElementById('cartCount').innerText = cart.length;
-            const list = document.getElementById('cartItemsList');
-            if (cart.length === 0) {
-                list.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 2rem;">سلة المشتريات الكونّية فارغة حالياً.</p>`;
-                document.getElementById('subtotalText').innerText = formatPrice(0);
-                document.getElementById('shippingText').innerText = formatPrice(0);
-                document.getElementById('taxText').innerText = formatPrice(0);
-                document.getElementById('finalTotalText').innerText = formatPrice(0);
-                return;
-            }
-            
-            let subtotal = 0;
-            list.innerHTML = cart.map((item, index) => {
-                subtotal += item.purchasedPrice;
-                return `
-                    <div class="cart-item">
-                        <div>
-                            <strong>${item.title}</strong>
-                            <div style="color: #34d399; font-size: 0.85rem; margin-top:0.2rem;">الكمية: ${item.quantity} | ${formatPrice(item.purchasedPrice)}</div>
-                        </div>
-                        <button onclick="removeFromCart(${index})" style="background:var(--danger); color:white; border:none; padding:0.3rem 0.6rem; border-radius:0.4rem; cursor:pointer; font-weight:bold;">حذف</button>
-                    </div>
-                `;
-            }).join('');
-
-            let shippingFee = cart.length > 0 ? 8.00 : 0.00;
-            let estimatedTax = subtotal * 0.04; 
-            let grandTotal = subtotal + shippingFee + estimatedTax;
-
-            document.getElementById('subtotalText').innerText = formatPrice(subtotal);
-            document.getElementById('shippingText').innerText = formatPrice(shippingFee);
-            document.getElementById('taxText').innerText = formatPrice(estimatedTax);
-            document.getElementById('finalTotalText').innerText = formatPrice(grandTotal);
-        }
-
-        function removeFromCart(index) {
-            cart.splice(index, 1);
-            updateCartUI();
-        }
-
-        function selectPayment(method, el) {
-            selectedPaymentMethod = method;
-            document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('selected'));
-            el.classList.add('selected');
-        }
-
-        function openCartModal() { document.getElementById('cartModal').style.display = 'flex'; }
-        function closeCartModal() { document.getElementById('cartModal').style.display = 'none'; }
-
-        function openTrackingModal() { document.getElementById('trackingModal').style.display = 'flex'; }
-        function closeTrackingModal() { document.getElementById('trackingModal').style.display = 'none'; }
-
-        function trackShipment() {
-            const code = document.getElementById('trackInput').value.trim();
-            const res = document.getElementById('trackingResult');
-            if (!code) {
-                res.innerHTML = `<p style="color: var(--danger);">الرجاء إدخال رقم بوليصة تتبع صحيح.</p>`;
-                return;
-            }
-            res.innerHTML = `
-                <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid var(--accent); padding: 1rem; border-radius: 0.6rem;">
-                    <strong style="color: var(--accent);">🛰️ مسار الشحنة (${code}): قيد الشحن الفضائي العابر للقارات</strong>
-                    <p style="margin-top: 0.4rem; font-size: 0.85rem; color: var(--text-muted);">📍 المحطة الحالية: مركز التوزيع الفائق والجمارك الذكية - في طريقه للتوصيل النهائي بمنتهى السرعة.</p>
-                </div>
-            `;
-        }
-
-        function checkout() {
-            if (cart.length === 0) {
-                alert('سلة التسوق الكونّية فارغة!');
-                return;
-            }
-            let spent = cart.reduce((acc, item) => acc + item.purchasedPrice, 0);
-            totalRevenue += spent;
-            alert(`تم إتمام الطلب الكوني بنجاح عبر بوابة الدفع الآمنة ومشفرة البيانات (${selectedPaymentMethod.toUpperCase()})!`);
-            cart = [];
-            updateCartUI();
-            closeCartModal();
-        }
-
-        function updateSellerHubUI() {
-            document.getElementById('totalRevenueStat').innerText = formatPrice(totalRevenue);
-            document.getElementById('totalProductsStat').innerText = `${products.length} منتجات`;
-            
-            const tbody = document.querySelector('#sellerInventoryTable tbody');
-            tbody.innerHTML = products.map(p => `
-                <tr>
-                    <td>#OMNI-${p.id}</td>
-                    <td><strong>${p.title}</strong></td>
-                    <td><span class="platform-tag ${p.platform}" style="position:relative; display:inline-block;">${p.platform.toUpperCase()}</span></td>
-                    <td>${formatPrice(p.price)}</td>
-                    <td><button onclick="deleteProduct(${p.id})" style="background:var(--danger); color:white; border:none; padding:0.3rem 0.7rem; border-radius:0.4rem; cursor:pointer; font-weight:bold;">حذف</button></td>
-                </tr>
-            `).join('');
-        }
-
-        function addNewProductFromHub() {
-            const title = document.getElementById('newProdTitle').value.trim();
-            const price = parseFloat(document.getElementById('newProdPrice').value);
-            const platform = document.getElementById('newProdPlatform').value;
-            const category = document.getElementById('newProdCategory').value;
-            const desc = document.getElementById('newProdDesc').value.trim();
-
-            if (!title || isNaN(price) || price <= 0) {
-                alert('الرجاء إدخال اسم المنتج وسعر صحيح.');
-                return;
-            }
-
-            const newId = products.length ? products[products.length - 1].id + 1 : 1;
-            products.push({
-                id: newId,
-                title: title,
-                category: category,
-                platform: platform,
-                price: price,
-                condition: 'جديد معتمد بالمنظومة',
-                desc: desc || 'منتج خارق أضيف عبر غرفة تحكم التاجر.',
-                badge: 'جديد',
-                rating: '5.0 / 5 (تقييم كوني)',
-                type: 'standard',
-                moq: 1,
-                shipping: 'شحن فوري عابر للحدود',
-                specs: { "الحالة": "أصلي معتمد", "الضمان": "ضمان المنظومة الشامل" }
-            });
-
-            document.getElementById('newProdTitle').value = '';
-            document.getElementById('newProdPrice').value = '';
-            document.getElementById('newProdDesc').value = '';
-            
-            filterProducts();
-            updateSellerHubUI();
-            alert('تم إطلاق المنتج وإضافته بنجاح إلى شبكة المنصات العالمية مجتمعة!');
-        }
-
-        function deleteProduct(id) {
-            const index = products.findIndex(p => p.id === id);
-            if (index > -1) {
-                products.splice(index, 1);
-                filterProducts();
-                updateSellerHubUI();
-                alert('تم حذف المنتج من المخزن الكوني بنجاح.');
-            }
-        }
-
-        /* AI Chatbot Logic */
-        function toggleAIChat() {
-            const box = document.getElementById('aiChatBox');
-            box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
-        }
-
-        function handleAIChatKey(e) {
-            if (e.key === 'Enter') sendAIChat();
-        }
-
-        function sendAIChat() {
-            const input = document.getElementById('aiUserInput');
-            const txt = input.value.trim();
-            if (!txt) return;
-
-            const msgContainer = document.getElementById('aiChatMessages');
-            msgContainer.innerHTML += `<div class="ai-msg" style="background:rgba(16,185,129,0.1); border-right-color:var(--accent);">أنت: ${txt}</div>`;
-            input.value = '';
-
-            setTimeout(() => {
-                let reply = "بصفتي مساعد Omniverse الذكي، أنا جاهز لمساعدتك في استراتيجيات البيع الجملة، والتسعير التنافسي، أو تحليل الأسواق العالمية.";
-                if (txt.includes('سعر') || txt.includes('رخيص')) {
-                    reply = "أنصحك بتفعيل خوارزمية 'تحسين الأسعار التلقائي' من أعلى الصفحة لضمان أقل تكلفة ممكنة مقارنة بالمتاجر الأخرى!";
-                } else if (txt.includes('شحن')) {
-                    reply = "جميع الشحنات في نظامنا تتبع بروتوكول الشحن الفضائي المباشر مع توفير تتبع لحظي عبر الأقمار الصناعية.";
-                }
-                msgContainer.innerHTML += `<div class="ai-msg">مساعد Omniverse: ${reply}</div>`;
-                msgContainer.scrollTop = msgContainer.scrollHeight;
-            }, 600);
-        }
-
-        renderProducts(products);
-    </script>
+/* ---------- Init ---------- */
+function init(){
+  renderCategoryUI();
+  renderRatingOptions();
+  renderGrid();
+  renderFeatured();
+  renderSellFormExtras();
+  toggleSellType();
+  updateCartBadge();
+  updateWishBadge();
+  renderNotifs();
+}
+init();
+</script>
 </body>
 </html>
