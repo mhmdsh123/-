@@ -3,234 +3,527 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GlobalMart AI Pro - المتجر الذكي المتطور</title>
+    <title>المتجر العالمي المتكامل - Global Mega Store</title>
     <style>
         :root {
-            --primary: #4f46e5;
-            --primary-hover: #4338ca;
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #10b981;
-            --border: #334155;
+            --amazon-prime: #ff9900;
+            --amazon-dark: #131921;
+            --alibaba-orange: #fa541c;
+            --aliexpress-red: #e61206;
+            --bg-color: #eaeded;
+            --text-color: #0f1111;
+            --success-color: #007600;
         }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
             line-height: 1.6;
         }
-        header {
-            background: linear-gradient(135deg, #312e81, #1e1b4b);
+        /* شريط التنبيهات العالمي (نمط علي إكسبرس) */
+        .global-top-bar {
+            background-color: var(--aliexpress-red);
             color: white;
-            padding: 2.5rem 1rem;
             text-align: center;
-            border-bottom: 1px solid var(--border);
-        }
-        header h1 {
-            margin: 0 0 0.5rem 0;
-            font-size: 2.5rem;
-            background: linear-gradient(to right, #818cf8, #38bdf8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 2rem auto;
-            padding: 0 1rem;
-        }
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: 1fr 300px;
-            gap: 2rem;
-        }
-        @media (max-width: 900px) {
-            .dashboard-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.5rem;
-        }
-        .product-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            overflow: hidden;
-            transition: transform 0.2s, box-shadow 0.2s;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-        }
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.3);
-        }
-        .product-img {
-            height: 160px;
-            background: #090d16;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
+            padding: 8px;
+            font-size: 13px;
             font-weight: bold;
         }
-        .product-body {
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-        .product-title {
-            font-size: 1.1rem;
-            font-weight: bold;
-            margin: 0 0 0.5rem 0;
-        }
-        .product-desc {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            margin-bottom: 1rem;
-            flex-grow: 1;
-        }
-        .product-footer {
+        /* الهيدر الرئيسي (نمط أمازون) */
+        header {
+            background-color: var(--amazon-dark);
+            color: white;
+            padding: 12px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: auto;
+            flex-wrap: wrap;
+            gap: 15px;
         }
-        .price {
-            font-size: 1.2rem;
+        .logo {
+            font-size: 24px;
             font-weight: bold;
-            color: #38bdf8;
+            color: white;
         }
-        .btn {
-            background: var(--primary);
+        .logo span {
+            color: var(--amazon-prime);
+        }
+        .search-bar {
+            display: flex;
+            flex: 2;
+            min-width: 280px;
+            max-width: 700px;
+        }
+        .search-bar select {
+            background: #f3f3f3;
+            border: none;
+            padding: 10px;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+            color: #555;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+        .search-bar button {
+            background-color: var(--amazon-prime);
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-weight: bold;
+            color: #111;
+        }
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .b2b-badge {
+            background-color: var(--alibaba-orange);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .ai-btn {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
             color: white;
             border: none;
-            padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
+            padding: 8px 14px;
+            border-radius: 20px;
             cursor: pointer;
-            font-weight: 600;
-            transition: background 0.2s;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--amazon-prime);
+            color: #111;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        /* شريط التنقل الثاني */
+        .sub-nav {
+            background-color: #232f3e;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+        .sub-nav span {
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .sub-nav span:hover {
+            color: var(--amazon-prime);
+        }
+        .container {
+            max-width: 1300px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        /* الفلاتر والخيارات */
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .filters select {
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            background: white;
+        }
+        /* شبكة المنتجات (تجميع خصائص أمازون وعلي إكسبرس وعلي بابا بالجملة) */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: #fff;
+            border: 1px solid #d5d9d9;
+            border-radius: 8px;
+            padding: 15px;
+            transition: box-shadow 0.2s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .product-card:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .badge-amazon {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--amazon-prime);
+            color: #111;
+            padding: 3px 8px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+        .badge-alibaba {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--alibaba-orange);
+            color: white;
+            padding: 3px 8px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+        .product-image {
+            width: 100%;
+            height: 180px;
+            background-color: #f7f7f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        .product-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #0f1111;
+        }
+        .product-moq {
+            font-size: 12px;
+            color: #565959;
+            margin-bottom: 5px;
+        }
+        .product-price {
+            color: #B12704;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .prime-shipping {
+            font-size: 12px;
+            color: var(--success-color);
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            background-color: #ffd814;
+            border: 1px solid #fcd200;
+            color: #0f1111;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(213,217,217,.5);
         }
         .btn:hover {
-            background: var(--primary-hover);
+            background-color: #f7ca00;
         }
-        .sidebar {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            padding: 1.5rem;
-            height: fit-content;
+        /* نافذة المساعد الذكي */
+        .ai-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
         }
-        .ai-chat-box {
-            background: #090d16;
-            border: 1px solid var(--border);
-            border-radius: 0.75rem;
-            padding: 1rem;
+        .ai-content {
+            background: #fff;
+            width: 90%;
+            max-width: 450px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+        }
+        .ai-header {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+        .ai-close {
+            cursor: pointer;
+            font-size: 18px;
+        }
+        .ai-body {
+            padding: 15px;
             height: 300px;
             overflow-y: auto;
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
+            background: #f9fafb;
+            font-size: 14px;
         }
-        .ai-input-group {
+        .ai-footer {
             display: flex;
-            gap: 0.5rem;
+            padding: 10px;
+            border-top: 1px solid #e5e7eb;
+            background: #fff;
         }
-        .ai-input-group input {
-            flex-grow: 1;
-            background: #1e293b;
-            border: 1px solid var(--border);
-            color: white;
-            padding: 0.5rem;
-            border-radius: 0.5rem;
+        .ai-footer input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
             outline: none;
+        }
+        .ai-footer button {
+            background-color: #6366f1;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            margin-right: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .ai-msg {
+            margin-bottom: 10px;
+            padding: 10px 12px;
+            border-radius: 6px;
+        }
+        .ai-msg.bot {
+            background: #e0e7ff;
+            color: #1e3a8a;
+            text-align: right;
+        }
+        .ai-msg.user {
+            background: #e5e7eb;
+            color: #374151;
+            text-align: left;
         }
     </style>
 </head>
 <body>
+
+    <!-- شريط عروض علي إكسبرس وأمازون -->
+    <div class="global-top-bar">
+        ⚡ عروض الشحن السريع العالمية: خصومات تصل إلى 70% على الشحنات الدولية والمحلية!
+    </div>
+
+    <!-- الهيدر المجمع (أمازون + علي بابا) -->
     <header>
-        <h1>GlobalMart AI Pro</h1>
-        <p>منظومة التجارة الذكية المتكاملة المدعومة بالذكاء الاصطناعي</p>
-    </header>
-    <div class="container">
-        <div class="dashboard-grid">
-            <div>
-                <div style="margin-bottom: 1.5rem; display: flex; gap: 1rem;">
-                    <input type="text" id="searchBox" placeholder="بحث ذكي بالذكاء الاصطناعي..." style="width: 100%; padding: 0.75rem; background: var(--card-bg); border: 1px solid var(--border); color: white; border-radius: 0.5rem; outline: none;" oninput="filterProducts()">
-                </div>
-                <div class="products-grid" id="productsGrid">
-                    <!-- Products injected via JS -->
-                </div>
+        <div class="logo">Global<span>Mega</span>Store</div>
+        
+        <div class="search-bar">
+            <select id="searchCategory">
+                <option value="all">كل الأقسام</option>
+                <option value="retail">التجزئة (أمازون/علي إكسبرس)</option>
+                <option value="b2b">الجملة (علي بابا)</option>
+            </select>
+            <input type="text" id="searchInput" placeholder="ابحث عن ملايين المنتجات العالمية...">
+            <button onclick="searchProducts()">بحث</button>
+        </div>
+
+        <div class="header-actions">
+            <div class="b2b-badge">Alibaba B2B Mode</div>
+            <button class="ai-btn" onclick="toggleAiModal()">✨ المساعد الذكي</button>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 سلة التسوق <span class="cart-count" id="cartCount">0</span>
             </div>
-            <div class="sidebar">
-                <h3>🤖 مساعد الذكاء الاصطناعي</h3>
-                <div class="ai-chat-box" id="aiChatBox">
-                    <div><b>المساعد:</b> أهلاً بك! أنا هنا لتحليل طلباتك ومساعدتك في اختيار أفضل المنتجات وتسعيرها ديناميكياً.</div>
-                </div>
-                <div class="ai-input-group">
-                    <input type="text" id="aiInput" placeholder="اسأل المساعد...">
-                    <button class="btn" onclick="sendAiMessage()">إرسال</button>
-                </div>
+        </div>
+    </header>
+
+    <!-- شريط الفئات التفاعلي -->
+    <div class="sub-nav">
+        <span onclick="filterByCategory('all')">الكل</span>
+        <span onclick="filterByCategory('electronics')">الإلكترونيات والتقنية</span>
+        <span onclick="filterByCategory('fashion')">الأزياء والموضة</span>
+        <span onclick="filterByCategory('wholesale')">عروض الجملة (B2B)</span>
+        <span onclick="filterByCategory('global')">شحن دولي سريع</span>
+    </div>
+
+    <main class="container">
+        <!-- شريط الفرز -->
+        <div class="filters">
+            <select id="sortFilter" onchange="sortProducts()">
+                <option value="recommended">الموصى بها (حسب معايير أمازون)</option>
+                <option value="low-high">السعر: من الأقل للأعلى</option>
+                <option value="high-low">السعر: من الأعلى للأقل</option>
+            </select>
+        </div>
+
+        <!-- شبكة المنتجات العالمية -->
+        <div class="products-grid" id="productsGrid">
+            
+            <!-- منتج 1: نمط أمازون -->
+            <div class="product-card" data-category="electronics" data-price="120" data-type="retail">
+                <div class="badge-amazon">Amazon Prime</div>
+                <div class="product-image">صورة المنتج (أمازون)</div>
+                <div class="product-title">ساعة ذكية أصلية متعددة الوظائف مع تتبع اللياقة</div>
+                <div class="product-moq">الحد الأدنى للطلب: 1 قطعة</div>
+                <div class="prime-shipping">✓ شحن سريع مجاني (Prime)</div>
+                <div class="product-price">120 دينار</div>
+                <button class="btn" onclick="addToCart('ساعة ذكية أصلية', 120)">إضافة إلى السلة</button>
+            </div>
+
+            <!-- منتج 2: نمط علي بابا (جملة B2B) -->
+            <div class="product-card" data-category="wholesale" data-price="1500" data-type="b2b">
+                <div class="badge-alibaba">Alibaba B2B</div>
+                <div class="product-image">صورة المنتج (جملة مصانع)</div>
+                <div class="product-title">خط إنتاج ومعدات إلكترونية بالجملة</div>
+                <div class="product-moq">الحد الأدنى للطلب (MOQ): 10 قطع</div>
+                <div class="prime-shipping">✓ ضمان التجارة والتحقق من المصنع</div>
+                <div class="product-price">1,500 دينار</div>
+                <button class="btn" onclick="addToCart('معدات إلكترونية بالجملة', 1500)">طلب كمية جملة</button>
+            </div>
+
+            <!-- منتج 3: نمط علي إكسبرس (عالمي اقتصادي) -->
+            <div class="product-card" data-category="fashion" data-price="25" data-type="retail">
+                <div class="badge-amazon" style="background-color: var(--aliexpress-red); color: white;">AliExpress Choice</div>
+                <div class="product-image">صورة المنتج (علي إكسبرس)</div>
+                <div class="product-title">حذاء رياضي عالمي خفيف للمشي والتسوق</div>
+                <div class="product-moq">الحد الأدنى للطلب: 1 قطعة</div>
+                <div class="prime-shipping">✓ شحن دولي اقتصادي معتمد</div>
+                <div class="product-price">25 دينار</div>
+                <button class="btn" onclick="addToCart('حذاء رياضي عالمي', 25)">إضافة إلى السلة</button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- نافذة المساعد الذكي المدمجة -->
+    <div class="ai-modal" id="aiModal">
+        <div class="ai-content">
+            <div class="ai-header">
+                <span>المساعد الذكي للمنصة العالمية (AI)</span>
+                <span class="ai-close" onclick="toggleAiModal()">✕</span>
+            </div>
+            <div class="ai-body" id="aiBody">
+                <div class="ai-msg bot">مرحباً بك! أنا مساعدك الذكي المدمج بمعايير أمازون وعلي بابا. كيف يمكنني مساعدتك في اختيار المنتجات أو صفقات الجملة اليوم؟</div>
+            </div>
+            <div class="ai-footer">
+                <input type="text" id="aiInput" placeholder="اكتب استفسارك هنا...">
+                <button onclick="sendAiMessage()">إرسال</button>
             </div>
         </div>
     </div>
-    <script>
-        const products = [
-            {id: 1, title: 'ساعة ذكية برو', desc: 'تتبع صحي متقدم مع تحليل تنبؤي بالذكاء الاصطناعي.', price: 149.99, tag: 'الأكثر مبيعاً'},
-            {id: 2, title: 'سماعات لاسلكية إلغاء ضوضاء', desc: 'صوت محيطي نقي مع معالجة صوتية ذكية.', price: 89.50, tag: 'عرض خاص'},
-            {id: 3, title: 'نظارة واقع مختلط ذكية', desc: 'شاشة افتراضية عالية الوضوح لتجربة تسوق غامرة.', price: 299.00, tag: 'جديد'}
-        ];
 
-        function renderProducts(list) {
-            const grid = document.getElementById('productsGrid');
-            grid.innerHTML = list.map(p => `
-                <div class="product-card">
-                    <div style="position: absolute; top: 10px; right: 10px; background: var(--primary); padding: 0.2rem 0.6rem; font-size: 0.75rem; border-radius: 1rem; font-weight: bold;">${p.tag}</div>
-                    <div class="product-img">${p.title}</div>
-                    <div class="product-body">
-                        <h3 class="product-title">${p.title}</h3>
-                        <p class="product-desc">${p.desc}</p>
-                        <div class="product-footer">
-                            <span class="price">$${p.price.toFixed(2)}</span>
-                            <button class="btn" onclick="addToCart('${p.title}')">شراء ذكي</button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
+    <script>
+        let cartCount = 0;
+
+        function addToCart(productName, price) {
+            cartCount++;
+            document.getElementById('cartCount').innerText = cartCount;
+            alert(`تمت إضافة "${productName}" بنجاح إلى سلة التسوق بقيمة ${price} دينار وفق معايير المنصة الآمنة!`);
         }
 
-        function filterProducts() {
-            const query = document.getElementById('searchBox').value.toLowerCase();
-            const filtered = products.filter(p => p.title.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query));
-            renderProducts(filtered);
+        function toggleCart() {
+            alert(`إجمالي المنتجات المضافة في سلة التسوق: ${cartCount}`);
+        }
+
+        function searchProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                const title = card.querySelector('.product-title').innerText.toLowerCase();
+                if (title.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function filterByCategory(category) {
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (category === 'all' || cardCat === category || (category === 'global' && card.getAttribute('data-type') === 'retail')) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function sortProducts() {
+            const sortValue = document.getElementById('sortFilter').value;
+            const grid = document.getElementById('productsGrid');
+            const cards = Array.from(grid.getElementsByClassName('product-card'));
+
+            cards.sort((a, b) => {
+                const priceA = parseFloat(a.getAttribute('data-price'));
+                const priceB = parseFloat(b.getAttribute('data-price'));
+
+                if (sortValue === 'low-high') {
+                    return priceA - priceB;
+                } else if (sortValue === 'high-low') {
+                    return priceB - priceA;
+                } else {
+                    return 0;
+                }
+            });
+
+            cards.forEach(card => grid.appendChild(card));
+        }
+
+        function toggleAiModal() {
+            const modal = document.getElementById('aiModal');
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
         }
 
         function sendAiMessage() {
             const input = document.getElementById('aiInput');
-            const chatBox = document.getElementById('aiChatBox');
-            if(!input.value.trim()) return;
-            
-            chatBox.innerHTML += `<div style="margin-top: 8px;"><b>أنت:</b> ${input.value}</div>`;
-            const userQuery = input.value;
+            const text = input.value.trim();
+            if (!text) return;
+
+            const aiBody = document.getElementById('aiBody');
+            aiBody.innerHTML += `<div class="ai-msg user">${text}</div>`;
             input.value = '';
 
             setTimeout(() => {
-                chatBox.innerHTML += `<div style="margin-top: 8px; color: #38bdf8;"><b>المساعد:</b> بناءً على تحليل السوق لـ "${userQuery}"، أنصحك بالمنتجات ذات التقييم العالي المتوفرة في المتجر حالياً.</div>`;
-                chatBox.scrollTop = chatBox.scrollHeight;
-            }, 800);
+                let reply = "بناءً على معايير أمازون وعلي بابا، أنصحك باستعراض عروض الشحن السريع أو صفقات الجملة المتاحة.";
+                if (text.includes("ساعة") || text.includes("ساعات")) {
+                    reply = "الساعة الذكية متوفرة بنظام الشحن السريع Prime وبسعر 120 دينار.";
+                } else if (text.includes("جملة") || text.includes("مصنع")) {
+                    reply = "نوفر لك صفقات المصانع عبر نظام Alibaba B2B مع الحد الأدنى للطلب المضمون.";
+                } else if (text.includes("حذاء")) {
+                    reply = "حذاء المشي متوفر ضمن عروض علي إكسبرس الاقتصادية بقيمة 25 دينار.";
+                }
+                
+                aiBody.innerHTML += `<div class="ai-msg bot">${reply}</div>`;
+                aiBody.scrollTop = aiBody.scrollHeight;
+            }, 600);
         }
-
-        function addToCart(title) {
-            alert(`تمت إضافة "${title}" إلى سلة التسوق بنجاح عبر نظام الدفع الذكي!`);
-        }
-
-        renderProducts(products);
     </script>
 </body>
 </html>
